@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Performance 2026年11月(福祉通知ウィキ) | AUL DoX データ分析</title>
+<style>
+.viz-root{color-scheme:light;--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--ring:rgba(11,11,11,.10);
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--neutral:#9a9a9a;--good:#006c10;--warn-bg:#fff6e0}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--ring:rgba(255,255,255,.10);
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--neutral:#7a7a7a;--good:#53c556;--warn-bg:#2a2414}}
+*{box-sizing:border-box}
+body{margin:0}
+.viz-root{font-family:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;background:var(--page);color:var(--ink);line-height:1.65;padding:24px 16px 64px}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:26px;margin:0 0 4px;line-height:1.3}
+h2{font-size:19px;margin:40px 0 4px}
+.sub{color:var(--ink2);font-size:14px;margin:0 0 16px}
+.card{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:20px;margin:14px 0}
+.card h3{font-size:15px;margin:0 0 2px}
+.card .sub{margin-bottom:10px;font-size:13px}
+.hero{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end}
+.hero .big{font-size:56px;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+.hero .lab{color:var(--ink2);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.tile{background:var(--surface);border:1px solid var(--ring);border-radius:12px;padding:14px 16px}
+.tile .lab{font-size:12.5px;color:var(--ink2)}
+.tile .val{font-size:26px;font-weight:600;line-height:1.25}
+.tile .note{font-size:12px;color:var(--ink2)}
+.sum li{margin:6px 0}
+.sum strong{font-weight:600}
+.note-box{background:var(--warn-bg);border:1px solid var(--ring);border-radius:10px;padding:12px 14px;font-size:13px;margin:14px 0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit;fill:var(--ink2);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink2);margin:6px 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend i.ln{width:14px;height:2px;border-radius:1px;vertical-align:3px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--ink2);font-size:12px;white-space:nowrap}
+td.p{word-break:break-all;max-width:360px}
+.num{font-variant-numeric:tabular-nums}
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--s1);vertical-align:middle;margin-right:6px}
+details{margin-top:10px;font-size:13px}
+summary{cursor:pointer;color:var(--ink2)}
+details table{margin-top:8px}
+.tip{position:fixed;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--ring);box-shadow:0 4px 16px rgba(0,0,0,.18);border-radius:8px;padding:8px 10px;font-size:12px;z-index:10;display:none;max-width:260px}
+.tip .h{color:var(--ink2);margin-bottom:4px}
+.tip .r{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.tip .r b{font-weight:600;margin-left:auto;padding-left:12px}
+.tip .k{width:12px;height:3px;border-radius:2px;flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.hero .big{font-size:44px}}
+.topbar{position:sticky;top:0;z-index:999;background:#222;color:#fff;font:14px/1.6 -apple-system,"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;padding:10px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.topbar a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+.monthbar a{color:var(--ink2);font-size:13px}
+.monthbar{display:flex;gap:10px;align-items:center;margin:10px 0 6px;font-size:14px}
+.monthbar select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:6px 28px 6px 10px}
+.foot{color:var(--ink2);font-size:12px;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="/reference/">← AUL DoX Reference</a><a href="/categories/ai-performance/">AI-Performance の記事一覧</a></div>
+<div class="viz-root"><div class="wrap">
+<h1>AI-Performance 2026年11月 — 福祉通知ウィキ</h1>
+<div class="monthbar"><label for="ym">対象月</label><select id="ym"></select><a id="art" href="#">この月の分析記事を読む</a></div>
+<p class="sub">AIボットのアクセス(Vercel Drain)とGoogle検索(Search Console)を、福祉通知ウィキ1サイトで突き合わせた試作版です。12月分からサイト別に作る予定です</p>
+
+<div class="card">
+ <div class="hero"><div><div class="lab">AIボットのアクセス合計(福祉通知ウィキ)</div><div class="big num" id="hero"></div></div>
+ <div class="lab" style="max-width:420px" id="heroSub"></div></div>
+</div>
+<div class="tiles" id="tiles"></div>
+
+<h2>サマリ</h2>
+<div class="card sum"><ul id="summary" style="margin:0;padding-left:20px"></ul></div>
+<div class="note-box" id="caveats"></div>
+
+<h2>1. AIボットのアクセス</h2>
+<div class="card"><h3>日別のアクセス数(ボット別)</h3><p class="sub">UTC日付。縦軸は2,000件で切ってあり、超えた日は上端に実数を表示しています。</p>
+ <div class="legend" id="lg1"></div><div id="c1"></div><details><summary>表で見る</summary><div id="t1"></div></details></div>
+<div class="two">
+<div class="card"><h3>ボット別の合計</h3><p class="sub">User-Agentで判別。件数と全体に占める割合</p><div id="c2"></div></div>
+<div class="card"><h3>時間帯別(日本時間)</h3><p class="sub">急増した2日(11/15・11/26)を除く</p><div id="c3"></div></div>
+</div>
+
+<h2>2. AIボットのクロールと検索の需要</h2>
+<div class="card"><h3>ページ単位の突き合わせ</h3><p class="sub">ドレインのログ(ボットが読んだURL)とSearch Console(検索で表示されたURL)をURLで照合。対象はdocsと国保連エラーのページ</p><div id="tj"></div></div>
+<div class="card"><h3>セクション別: ボットのアクセスとGoogle検索</h3><p class="sub">ボットが見に来るページと、検索で実際に使われるページは別でした</p><div id="t2"></div></div>
+<div class="card"><h3>ボットがよく見ているページ(上位10)</h3><p class="sub">トップと一覧ページを除く。Google列は検索の28日間の値</p><div id="t3"></div></div>
+
+<h2>3. Google検索(福祉通知ウィキ)</h2>
+<div class="card"><h3>日別の表示回数</h3><p class="sub">2026-10-30〜11-26。「生成AI機能」はサーチコンソールの生成AI機能レポートの表示回数</p>
+ <div class="legend" id="lg4"></div><div id="c4"></div><details><summary>表で見る</summary><div id="t4"></div></details></div>
+<div class="two">
+<div class="card"><h3>日別のクリック数</h3><p class="sub">合計390件</p><div id="c5"></div></div>
+<div class="card"><h3>検索クエリの傾向</h3><p class="sub" id="qnote"></p><div id="t5"></div></div>
+</div>
+<div class="card"><h3>生成AI機能に出たページ(上位10)</h3><p class="sub">生成AI機能での表示回数が多い順</p><div id="t6"></div></div>
+
+<p class="foot">データ: wn-wiki.aul-dox.jp の Search Console「検索パフォーマンス」「生成AI機能のパフォーマンス」(過去28日間、2026-11-29取得)/ AIボットアクセスログ(Vercel Drain→GAS→Sheets、2026-11-05〜11-29)</p>
+<div class="tip" id="tip"></div>
+</div></div>
+<script>
+const DATA={'2026-11':{"daily": [{"GPTBot": 2, "Amazonbot": 167, "OAI-SearchBot": 85, "Bytespider": 156, "その他": 6, "d": "2026-11-05", "t": 416}, {"GPTBot": 1, "Amazonbot": 220, "OAI-SearchBot": 179, "Bytespider": 26, "その他": 14, "d": "2026-11-06", "t": 440}, {"GPTBot": 1, "Amazonbot": 167, "OAI-SearchBot": 137, "Bytespider": 147, "その他": 2, "d": "2026-11-07", "t": 454}, {"GPTBot": 1, "Amazonbot": 172, "OAI-SearchBot": 172, "Bytespider": 277, "その他": 35, "d": "2026-11-08", "t": 657}, {"GPTBot": 1, "Amazonbot": 353, "OAI-SearchBot": 122, "Bytespider": 216, "その他": 6, "d": "2026-11-09", "t": 698}, {"GPTBot": 1, "Amazonbot": 411, "OAI-SearchBot": 215, "Bytespider": 196, "その他": 242, "d": "2026-11-10", "t": 1065}, {"GPTBot": 1, "Amazonbot": 349, "OAI-SearchBot": 89, "Bytespider": 20, "その他": 5, "d": "2026-11-11", "t": 464}, {"GPTBot": 1, "Amazonbot": 430, "OAI-SearchBot": 245, "Bytespider": 282, "その他": 5, "d": "2026-11-12", "t": 963}, {"GPTBot": 74, "Amazonbot": 306, "OAI-SearchBot": 170, "Bytespider": 275, "その他": 3, "d": "2026-11-13", "t": 828}, {"GPTBot": 137, "Amazonbot": 172, "OAI-SearchBot": 576, "Bytespider": 30, "その他": 43, "d": "2026-11-14", "t": 958}, {"GPTBot": 12461, "Amazonbot": 243, "OAI-SearchBot": 273, "Bytespider": 27, "その他": 12, "d": "2026-11-15", "t": 13016}, {"GPTBot": 13, "Amazonbot": 177, "OAI-SearchBot": 164, "Bytespider": 167, "その他": 3, "d": "2026-11-16", "t": 524}, {"GPTBot": 91, "Amazonbot": 368, "OAI-SearchBot": 192, "Bytespider": 267, "その他": 23, "d": "2026-11-17", "t": 941}, {"GPTBot": 189, "Amazonbot": 295, "OAI-SearchBot": 295, "Bytespider": 253, "その他": 99, "d": "2026-11-18", "t": 1131}, {"GPTBot": 48, "Amazonbot": 561, "OAI-SearchBot": 289, "Bytespider": 71, "その他": 6, "d": "2026-11-19", "t": 975}, {"GPTBot": 68, "Amazonbot": 295, "OAI-SearchBot": 190, "Bytespider": 305, "その他": 5, "d": "2026-11-20", "t": 863}, {"GPTBot": 17, "Amazonbot": 153, "OAI-SearchBot": 156, "Bytespider": 247, "その他": 2, "d": "2026-11-21", "t": 575}, {"GPTBot": 88, "Amazonbot": 220, "OAI-SearchBot": 295, "Bytespider": 425, "その他": 4, "d": "2026-11-22", "t": 1032}, {"GPTBot": 5, "Amazonbot": 163, "OAI-SearchBot": 110, "Bytespider": 277, "その他": 4, "d": "2026-11-23", "t": 559}, {"GPTBot": 10, "Amazonbot": 261, "OAI-SearchBot": 128, "Bytespider": 468, "その他": 53, "d": "2026-11-24", "t": 920}, {"GPTBot": 92, "Amazonbot": 224, "OAI-SearchBot": 258, "Bytespider": 259, "その他": 6, "d": "2026-11-25", "t": 839}, {"GPTBot": 3139, "Amazonbot": 424, "OAI-SearchBot": 531, "Bytespider": 292, "その他": 4, "d": "2026-11-26", "t": 4390}, {"GPTBot": 27, "Amazonbot": 247, "OAI-SearchBot": 246, "Bytespider": 295, "その他": 6, "d": "2026-11-27", "t": 821}, {"GPTBot": 202, "Amazonbot": 149, "OAI-SearchBot": 456, "Bytespider": 258, "その他": 8, "d": "2026-11-28", "t": 1073}], "bots": [["GPTBot", 16670], ["Amazonbot", 6529], ["OAI-SearchBot", 5600], ["Bytespider", 5236], ["meta-externalagent", 366], ["PerplexityBot", 145], ["ChatGPT-User", 84], ["Claude-User", 1]], "hours": [462, 498, 451, 543, 555, 628, 678, 517, 713, 686, 520, 667, 949, 468, 685, 1184, 760, 819, 890, 1353, 711, 930, 851, 707], "total": 34631, "period": ["2026-11-05", "2026-11-29"], "sections": [{"s": "docs", "bot": 16816, "imp": 1956.0, "clk": 59.0}, {"s": "kokuhoren-error", "bot": 7394, "imp": 4726.0, "clk": 330.0}, {"s": "(top)", "bot": 7734, "imp": 5.0, "clk": 0.0}, {"s": "その他", "bot": 2687, "imp": 133.0, "clk": 1.0}], "toppages": [{"p": "/docs/標準様式1-訪問介護-または第1号訪問事業-1-3-youshiki1-01-2-pdf", "bot": 473, "imp": 18.0, "clk": 0.0, "ai": 0}, {"p": "/docs/標準様式1-訪問看護-1-3-youshiki1-03-2-pdf", "bot": 445, "imp": 0, "clk": 0, "ai": 0}, {"p": "/docs/別紙28-生産性向上推進体制加算に係る届出書-bessi28-pdf", "bot": 351, "imp": 27.0, "clk": 0.0, "ai": 6.0}, {"p": "/docs/市様式7-基本報酬区分の見直しについて-参考資料1", "bot": 266, "imp": 0, "clk": 0, "ai": 0}, {"p": "/docs/別紙37-人員配置体制加算に関する届出書", "bot": 236, "imp": 24.0, "clk": 1.0, "ai": 3.0}, {"p": "/docs/別紙55-居住支援連携体制加算に関する届出書", "bot": 236, "imp": 0, "clk": 0, "ai": 0}, {"p": "/docs/別紙一覧表", "bot": 215, "imp": 79.0, "clk": 0.0, "ai": 4.0}, {"p": "/docs/別紙29-夜間支援等体制加算に関する届出書", "bot": 133, "imp": 15.0, "clk": 1.0, "ai": 5.0}, {"p": "/docs/2026年9月28日更新-第11回-障害者文化芸術活動推進有識者会議", "bot": 112, "imp": 0, "clk": 0, "ai": 0}, {"p": "/docs/要介護認定更新手続きのご案内-の終了について-11月6日", "bot": 108, "imp": 0, "clk": 0, "ai": 0}], "aitop": [{"p": "/kokuhoren-error/shogai/PP19", "ai": 43.0, "imp": 177.0, "clk": 14.0, "bot": 9}, {"p": "/docs/就労移行支援事業-就労継続支援事業-a型-b型-における", "ai": 39.0, "imp": 157.0, "clk": 1.0, "bot": 82}, {"p": "/kokuhoren-error/shogai/EG02", "ai": 38.0, "imp": 69.0, "clk": 5.0, "bot": 11}, {"p": "/kokuhoren-error/kaigo/ADD1", "ai": 37.0, "imp": 126.0, "clk": 3.0, "bot": 7}, {"p": "/kokuhoren-error/kaigo/12Q5", "ai": 35.0, "imp": 73.0, "clk": 9.0, "bot": 3}, {"p": "/kokuhoren-error/shogai/EH12", "ai": 35.0, "imp": 64.0, "clk": 8.0, "bot": 7}, {"p": "/kokuhoren-error/kaigo/12SA", "ai": 32.0, "imp": 114.0, "clk": 1.0, "bot": 5}, {"p": "/kokuhoren-error/kaigo/1004", "ai": 29.0, "imp": 74.0, "clk": 7.0, "bot": 6}, {"p": "/kokuhoren-error/kaigo/14PG", "ai": 28.0, "imp": 42.0, "clk": 7.0, "bot": 3}, {"p": "/kokuhoren-error/shogai/EG13", "ai": 27.0, "imp": 53.0, "clk": 6.0, "bot": 8}], "gdaily": [{"d": "2026-10-30", "i": 286.0, "c": 17.0, "ai": 59.0, "pos": 6.0}, {"d": "2026-10-31", "i": 106.0, "c": 7.0, "ai": 25.0, "pos": 5.8}, {"d": "2026-11-01", "i": 612.0, "c": 43.0, "ai": 167.0, "pos": 5.1}, {"d": "2026-11-02", "i": 284.0, "c": 20.0, "ai": 79.0, "pos": 5.3}, {"d": "2026-11-03", "i": 501.0, "c": 46.0, "ai": 137.0, "pos": 4.9}, {"d": "2026-11-04", "i": 517.0, "c": 31.0, "ai": 140.0, "pos": 5.3}, {"d": "2026-11-05", "i": 404.0, "c": 40.0, "ai": 126.0, "pos": 4.7}, {"d": "2026-11-06", "i": 147.0, "c": 9.0, "ai": 43.0, "pos": 5.8}, {"d": "2026-11-07", "i": 89.0, "c": 5.0, "ai": 26.0, "pos": 8.0}, {"d": "2026-11-08", "i": 394.0, "c": 23.0, "ai": 119.0, "pos": 5.1}, {"d": "2026-11-09", "i": 326.0, "c": 20.0, "ai": 97.0, "pos": 5.2}, {"d": "2026-11-10", "i": 217.0, "c": 12.0, "ai": 54.0, "pos": 5.8}, {"d": "2026-11-11", "i": 234.0, "c": 20.0, "ai": 62.0, "pos": 4.9}, {"d": "2026-11-12", "i": 182.0, "c": 12.0, "ai": 49.0, "pos": 8.1}, {"d": "2026-11-13", "i": 71.0, "c": 4.0, "ai": 9.0, "pos": 8.9}, {"d": "2026-11-14", "i": 73.0, "c": 1.0, "ai": 4.0, "pos": 8.6}, {"d": "2026-11-15", "i": 153.0, "c": 8.0, "ai": 40.0, "pos": 5.4}, {"d": "2026-11-16", "i": 189.0, "c": 10.0, "ai": 46.0, "pos": 5.6}, {"d": "2026-11-17", "i": 146.0, "c": 5.0, "ai": 28.0, "pos": 6.9}, {"d": "2026-11-18", "i": 180.0, "c": 9.0, "ai": 44.0, "pos": 6.6}, {"d": "2026-11-19", "i": 215.0, "c": 13.0, "ai": 57.0, "pos": 7.6}, {"d": "2026-11-20", "i": 109.0, "c": 3.0, "ai": 20.0, "pos": 6.6}, {"d": "2026-11-21", "i": 81.0, "c": 1.0, "ai": 21.0, "pos": 9.9}, {"d": "2026-11-22", "i": 88.0, "c": 0.0, "ai": 15.0, "pos": 6.6}, {"d": "2026-11-23", "i": 208.0, "c": 7.0, "ai": 55.0, "pos": 7.0}, {"d": "2026-11-24", "i": 245.0, "c": 8.0, "ai": 60.0, "pos": 6.1}, {"d": "2026-11-25", "i": 232.0, "c": 6.0, "ai": 37.0, "pos": 6.4}, {"d": "2026-11-26", "i": 272.0, "c": 10.0, "ai": 53.0, "pos": 8.6}], "sites": [{"site": "wn-wiki.aul-dox.jp", "clk": 390.0, "imp": 6561.0, "ai": 1672.0, "q": [["10qb", 10.0], ["12qa", 7.0], ["14pg", 4.0]], "pg": [["/kokuhoren-error/shogai/PP19", 14.0, 177.0], ["/kokuhoren-error/kaigo/12Q5", 9.0, 73.0]]}], "stats": {"base_med": 833.5, "base_mean": 782, "spike_share": 50.3, "gpt_spike": 15600, "g1": 317, "g2": 163, "n1": 13, "n2": 15, "c1": 22.5, "c2": 6.5, "codeq": 182, "codeq_c": 19.0, "allq": 331, "pageimp": 6561.0, "rsc": {"RSC(?_rsc)": 9874, "通常": 24757}, "uniq": 1807, "status": {"200.0": 34618, "308.0": 9, "404.0": 4}, "gpt_total": 16670, "pos1": 5.5, "pos2": 7.3, "gpt_total_all": 16670}, "wq": [["12pa", 37.0], ["12pd", 32.0], ["ek39", 32.0], ["補装具評価検討会", 30.0], ["様式に対する要介護状態区分が不一致", 27.0], ["12qt", 25.0], ["就労移行支援事業、就労継続支援事業(a型、b型)における留意事項について", 24.0], ["add1", 22.0]], "usertrig": {"ChatGPT-User": [["/", 63], ["/docs/介護保険最新情報vol-1537-令和8年度地域支援事業実施要綱等の改正点について-1-1mb", 3], ["/docs/2026年07月03日-病院経営動向調査-2026年6月-の結果について", 2], ["/docs/2026年5月26日掲載-就労選択支援事例集を掲載しました-new", 1], ["/docs/2026年7月10日掲載-介護保険事業状況報告-暫定-令和8年4月分-new", 1]], "PerplexityBot": [["/", 14], ["/docs/要介護認定更新手続きのご案内-の終了について-11月6日", 13], ["/docs/2026年9月28日更新-第11回-障害者文化芸術活動推進有識者会議", 13], ["/docs/2026年11月20日掲載-第79回補装具評価検討会の開催について-new", 13], ["/docs/介護保険最新情報vol-1551-建築基準法施行令の一部を改正する政令等の施行に伴う採光規制の対象外の合理化について-周知", 13]], "Claude-User": [["/robots.txt", 1]]}, "join": {"crawled_content": 1773, "gsc_content": 676, "crawled_with_imp": 660, "gsc_not_crawled": 16, "crawled_no_imp": 1113, "crawled_no_imp_hits": 13024, "content_hits": 23547, "ai_pages": 365, "ai_pages_crawled": 364, "ai_not_crawled": 1, "ai_avg_crawl": 14.8, "other_avg_crawl": 16.4, "ai_med": 6, "other_med": 7, "kok_crawled": 1291, "docs_crawled": 482, "kok_gsc": 466, "docs_gsc": 210, "kok_hits": 6731, "docs_hits": 16816}}};
+let D=DATA['2026-11'];
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('ja-JP');
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'-';
+const NS='http://www.w3.org/2000/svg';
+const COL={GPTBot:'var(--s1)',Amazonbot:'var(--s2)','OAI-SearchBot':'var(--s3)',Bytespider:'var(--s4)','その他':'var(--neutral)'};
+const KEYS=['GPTBot','Amazonbot','OAI-SearchBot','Bytespider','その他'];
+function el(tag,a={},p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function txt(p,x,y,s,a={}){const t=el('text',Object.assign({x,y},a),p);t.textContent=s;return t}
+function h(tag,props={},kids=[]){const e=document.createElement(tag);for(const k in props){if(k==='text')e.textContent=props[k];else if(k==='cls')e.className=props[k];else e.setAttribute(k,props[k])}kids.forEach(c=>e.appendChild(c));return e}
+const tip=$('tip');
+function showTip(ev,head,rows){tip.replaceChildren();tip.appendChild(h('div',{cls:'h',text:head}));
+ rows.forEach(r=>{const d=h('div',{cls:'r'});if(r.c){const k=h('span',{cls:'k'});k.style.background=r.c;d.appendChild(k)}d.appendChild(h('span',{text:r.n}));d.appendChild(h('b',{cls:'num',text:r.v}));tip.appendChild(d)});
+ tip.style.display='block';const w=tip.offsetWidth,hh=tip.offsetHeight;let x=ev.clientX+14,y=ev.clientY+14;if(x+w>innerWidth-8)x=ev.clientX-w-14;if(y+hh>innerHeight-8)y=ev.clientY-hh-14;tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.style.display='none'}
+function legend(id,items){const c=$(id);items.forEach(([n,col,line])=>{const s=h('span');const i=h('i',{cls:line?'ln':''});i.style.background=col;s.appendChild(i);s.appendChild(document.createTextNode(n));c.appendChild(s)})}
+function table(cols,rows,opt={}){const t=h('table');const th=h('thead');const tr=h('tr');cols.forEach(c=>tr.appendChild(h('th',{text:c})));th.appendChild(tr);t.appendChild(th);const tb=h('tbody');
+ rows.forEach(r=>{const tr=h('tr');r.forEach((v,i)=>{const td=h('td',{cls:(i===0&&opt.path?'p':'num')});if(v instanceof Node)td.appendChild(v);else td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});t.appendChild(tb);return t}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));for(const m of[1,2,2.5,5,10]){if(m*p>=v)return m*p}return v}
+function axisY(g,W,H,m,max,ticks){for(let i=0;i<=ticks;i++){const v=max*i/ticks,y=m.t+(H-m.t-m.b)*(1-i/ticks);el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:i?'var(--grid)':'var(--axis)','stroke-width':1},g);txt(g,m.l-6,y+4,fmt(v),{'text-anchor':'end'})}}
+
+const IDS=['hero','heroSub','tiles','summary','caveats','lg1','lg4','c1','c2','c3','c4','c5','t1','t2','t3','t4','t5','t6','tj','qnote'];
+const LABEL={'2026-11':'2026年11月'};
+function render(key){
+ D=DATA[key];IDS.forEach(id=>$(id).replaceChildren());hideTip();
+ $('art').href='/reference/ai-performance-'+key+'/';
+ document.title='AI-Performance '+LABEL[key]+'(福祉通知ウィキ) | AUL DoX データ分析';
+ document.querySelector('h1').textContent='AI-Performance '+LABEL[key]+' — 福祉通知ウィキ';
+const S=D.stats, total=D.total, bots=Object.fromEntries(D.bots);
+const openai=bots['GPTBot']+bots['OAI-SearchBot']+bots['ChatGPT-User'];
+$('hero').textContent=fmt(total);
+$('heroSub').textContent='うちOpenAI系(GPTBot・OAI-SearchBot・ChatGPT-User)が'+pct(openai,total)+'。通常日は1日あたり約'+fmt(S.base_med)+'件(中央値)です。';
+const gs=D.sites.find(s=>s.site.startsWith('wn-'));
+[['Google検索のクリック(福祉通知ウィキ)',fmt(gs.clk),'表示回数 '+fmt(gs.imp)+'、CTR '+pct(gs.clk,gs.imp)],
+ ['生成AI機能での表示回数',fmt(gs.ai),'通常検索の表示回数の約'+Math.round(100*gs.ai/gs.imp)+'%に相当する規模'],
+ ['GPTBotが急増した2日の割合',pct(S.gpt_spike,S.gpt_total_all),'GPTBot全体 '+fmt(S.gpt_total_all)+'件のうち11/15と11/26の分'],
+ ['Claude系のアクセス',fmt(bots['Claude-User']||0)+'件','ClaudeBotなど他の判別対象は0件']
+].forEach(([l,v,n])=>$('tiles').appendChild(h('div',{cls:'tile'},[h('div',{cls:'lab',text:l}),h('div',{cls:'val num',text:v}),h('div',{cls:'note',text:n})])));
+
+const sec=Object.fromEntries(D.sections.map(x=>[x.s,x]));
+const J=D.join;
+const sm=[
+ ['AIボットは34,631件、うち約'+Math.round(100*openai/total)+'%がOpenAI系。','通常日は約'+fmt(S.base_med)+'件(中央値)ですが、11/15(13,016件)と11/26(4,390件)の2日で全体の'+S.spike_share+'%を占めます。この2日はほぼGPTBotで、GPTBotの全件数の'+pct(S.gpt_spike,S.gpt_total_all)+'がここに集中しています。'],
+ ['ボットが読むのは「docs」、検索で使われるのは「kokuhoren-error」。','ボットのアクセスの'+pct(sec.docs.bot,total)+'はdocs配下です。一方、Googleのクリック'+fmt(gs.clk)+'件のうち'+sec['kokuhoren-error'].clk+'件('+pct(sec['kokuhoren-error'].clk,gs.clk)+')は国保連エラーのページで、CTRは'+pct(sec['kokuhoren-error'].clk,sec['kokuhoren-error'].imp)+'(docsは'+pct(sec.docs.clk,sec.docs.imp)+')でした。'],
+ ['ページ単位で突き合わせると、ボットの読み込みの半分以上は検索に出ないページでした。','ボットが読んだdocs・国保連エラーのページは'+fmt(J.crawled_content)+'件で、うちGoogleに表示されたのは'+fmt(J.crawled_with_imp)+'件('+pct(J.crawled_with_imp,J.crawled_content)+')です。表示ゼロの'+fmt(J.crawled_no_imp)+'ページへのアクセスは'+fmt(J.crawled_no_imp_hits)+'件で、対象ページ全体の'+pct(J.crawled_no_imp_hits,J.content_hits)+'にあたります。逆に、Googleに表示された'+J.gsc_content+'ページのうち'+J.crawled_with_imp+'ページ('+pct(J.crawled_with_imp,J.gsc_content)+')はボットにも読まれていました。'],
+ ['1ページあたりでは、docsの方が国保連エラーの約7倍読まれています。','docsは'+J.docs_crawled+'ページに平均約'+Math.round(J.docs_hits/J.docs_crawled)+'件、国保連エラーは'+fmt(J.kok_crawled)+'ページに平均約'+Math.round(J.kok_hits/J.kok_crawled)+'件でした。'],
+ ['生成AI機能に出たページを、ボットの読み込み量だけでは説明できません。','生成AI機能に表示された'+J.ai_pages+'ページのうち'+J.ai_pages_crawled+'ページはボットにも読まれていましたが、1ページあたりのアクセス数の中央値は'+J.ai_med+'件で、それ以外の表示ページ('+J.other_med+'件)と差が見えません。表示は1,672回で、上位はPP19・EG02・ADD1などエラーコードのページです。'],
+ ['トップページはボットに多く読まれ、検索ではほぼ出ません。','トップは'+fmt(sec['(top)'].bot)+'件のボットアクセスに対して、検索の表示は'+sec['(top)'].imp+'回です。'],
+ ['11/12ごろから検索の表示とクリックが落ちています。','1日平均の表示回数は'+S.g1+'回(10/30〜11/11)から'+S.g2+'回(11/12〜11/26)へ、クリックは'+S.c1+'件から'+S.c2+'件へ。平均掲載順位も'+S.pos1+'位から'+S.pos2+'位に下がっています。原因はこのデータだけでは判断できません。'],
+ ['Claude系のボットは、ログ上ほぼ見えません。','Claude-Userが1件(robots.txtの取得)だけで、ClaudeBotやClaude-SearchBotは0件でした。ChatGPT-Userは84件で、うち63件がトップページです。']
+];
+sm.forEach(([a,b])=>{const li=h('li');li.appendChild(h('strong',{text:a}));li.appendChild(document.createTextNode(' '+b));$('summary').appendChild(li)});
+$('caveats').appendChild(h('div',{text:'読むときの注意: ボットのログは11/5〜11/29、Search Consoleは10/30〜11/26で期間がそろっていません。11/5と11/29のログは一部の時間帯のみです。ボット名はUser-Agentの文字列から判別しており、名乗りをそのまま信用しています。Search Consoleの数値は、匿名化されたクエリの分が一部含まれません。'}));
+
+// ---- chart 1: stacked daily
+(function(){legend('lg1',KEYS.map(k=>[k==='その他'?'その他(Meta・Perplexity・ChatGPT-User・Claude-User)':k,COL[k]]));
+ const W=960,H=300,m={l:48,r:8,t:20,b:34},max=2000;const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'ボット別の日別アクセス数'});$('c1').appendChild(svg);
+ const g=el('g',{},svg);axisY(g,W,H,m,max,4);
+ const n=D.daily.length,bw=(W-m.l-m.r)/n,ph=H-m.t-m.b,bar=Math.min(24,bw-6);
+ D.daily.forEach((d,i)=>{const cx=m.l+bw*i+bw/2;let y=m.t+ph,acc=0;
+  KEYS.forEach(k=>{const v=Math.min(d[k],Math.max(0,max-acc));if(d[k]<=0||v<=0){acc+=d[k];return}const hh=ph*v/max;y-=hh;acc+=d[k];if(hh>2.5)el('rect',{x:cx-bar/2,y:y+(k==='その他'?0:0),width:bar,height:hh-1.5,fill:COL[k],rx:0},g)});
+  if(d.t>max){txt(g,cx,m.t-6,fmt(d.t),{'text-anchor':'middle',style:'font-weight:600;fill:var(--ink)'})}
+  if(i%2===0||n<14)txt(g,cx,H-m.b+16,d.d.slice(5).replace('-','/'),{'text-anchor':'middle'});
+  const hit=el('rect',{x:m.l+bw*i,y:m.t,width:bw,height:ph,fill:'transparent',tabindex:0},g);
+  const rows=()=>[...KEYS.slice().reverse().map(k=>({c:COL[k],n:k,v:fmt(d[k])})),{n:'合計',v:fmt(d.t)}];
+  hit.addEventListener('pointermove',e=>showTip(e,d.d,rows()));hit.addEventListener('pointerleave',hideTip);hit.addEventListener('focus',()=>{const r=hit.getBoundingClientRect();showTip({clientX:r.x,clientY:r.y},d.d,rows())});hit.addEventListener('blur',hideTip)});
+ $('t1').appendChild(table(['日付',...KEYS,'合計'],D.daily.map(d=>[d.d,...KEYS.map(k=>fmt(d[k])),fmt(d.t)])))})();
+
+// ---- chart 2: bot totals
+(function(){const roles={GPTBot:'OpenAI・学習用',Amazonbot:'Amazon','OAI-SearchBot':'OpenAI・検索用',Bytespider:'ByteDance','meta-externalagent':'Meta',PerplexityBot:'Perplexity','ChatGPT-User':'OpenAI・ユーザー操作','Claude-User':'Anthropic・ユーザー操作'};
+ const W=480,rh=34,H=D.bots.length*rh+8,max=D.bots[0][1];const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'ボット別の合計アクセス数'});$('c2').appendChild(svg);
+ D.bots.forEach(([n,v],i)=>{const y=i*rh+4,x0=128,bw=Math.max(2,(W-x0-92)*v/max);
+  txt(svg,0,y+14,n,{style:'fill:var(--ink);font-size:12px'});txt(svg,0,y+27,roles[n]||'',{style:'font-size:10.5px'});
+  const r=el('path',{d:`M${x0},${y+4} h${Math.max(0,bw-4)} a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-${Math.max(0,bw-4)} z`,fill:'var(--s1)'},svg);
+  txt(svg,x0+bw+6,y+19,fmt(v)+' ('+pct(v,total)+')',{style:'fill:var(--ink);font-size:11.5px'});
+  const hit=el('rect',{x:0,y:y-2,width:W,height:rh,fill:'transparent',tabindex:0},svg);const rows=()=>[{n:'アクセス数',v:fmt(v)},{n:'割合',v:pct(v,total)}];
+  hit.addEventListener('pointermove',e=>{r.setAttribute('opacity',.8);showTip(e,n,rows())});hit.addEventListener('pointerleave',()=>{r.removeAttribute('opacity');hideTip()});hit.addEventListener('focus',()=>{const b=hit.getBoundingClientRect();showTip({clientX:b.x,clientY:b.y},n,rows())});hit.addEventListener('blur',hideTip)})})();
+
+// ---- chart 3: hours
+(function(){const W=480,H=230,m={l:44,r:6,t:14,b:30};const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'時間帯別のアクセス数(日本時間)'});$('c3').appendChild(svg);
+ const mx=niceMax(Math.max(...D.hours));axisY(svg,W,H,m,mx,4);const bw=(W-m.l-m.r)/24,ph=H-m.t-m.b,bar=Math.min(24,bw-3);
+ D.hours.forEach((v,i)=>{const cx=m.l+bw*i+bw/2,hh=ph*v/mx;const r=el('path',{d:`M${cx-bar/2},${m.t+ph} v-${Math.max(0,hh-4)} a4,4 0 0 1 4,-4 h${bar-8} a4,4 0 0 1 4,4 v${Math.max(0,hh-4)} z`,fill:'var(--s1)'},svg);
+  if(i%3===0)txt(svg,cx,H-m.b+16,i+'時',{'text-anchor':'middle'});
+  const hit=el('rect',{x:m.l+bw*i,y:m.t,width:bw,height:ph,fill:'transparent',tabindex:0},svg);const rows=()=>[{n:'アクセス数',v:fmt(v)}];
+  hit.addEventListener('pointermove',e=>{r.setAttribute('opacity',.8);showTip(e,i+'時台',rows())});hit.addEventListener('pointerleave',()=>{r.removeAttribute('opacity');hideTip()});hit.addEventListener('focus',()=>{const b=hit.getBoundingClientRect();showTip({clientX:b.x,clientY:b.y},i+'時台',rows())});hit.addEventListener('blur',hideTip)})})();
+
+// ---- tables 2,3
+(function(){const names={docs:'/docs(通知・様式の本文)','kokuhoren-error':'/kokuhoren-error(国保連エラー)','(top)':'トップページ','その他':'その他'};
+ const mx=Math.max(...D.sections.map(x=>x.bot));
+ $('t2').appendChild(table(['セクション','AIボット','ボット割合','Google表示','Googleクリック','CTR'],D.sections.map(x=>{const b=h('span',{});const bar=h('span',{cls:'bar'});bar.style.width=Math.round(90*x.bot/mx)+'px';b.appendChild(bar);b.appendChild(document.createTextNode(fmt(x.bot)));return [names[x.s],b,pct(x.bot,total),fmt(x.imp),fmt(x.clk),pct(x.clk,x.imp)]})));
+ (function(){const J=D.join;const mk=(a,b,c)=>[a,fmt(b),c];
+ $('tj').appendChild(table(['見方','件数','内訳'],[
+  ['ボットが読んだページ',J.crawled_content,'docs '+fmt(J.docs_crawled)+' / 国保連エラー '+fmt(J.kok_crawled)],
+  ['うちGoogleに表示されたページ',J.crawled_with_imp,pct(J.crawled_with_imp,J.crawled_content)],
+  ['うちGoogleに表示されなかったページ',J.crawled_no_imp,'ボットのアクセス '+fmt(J.crawled_no_imp_hits)+'件('+pct(J.crawled_no_imp_hits,J.content_hits)+')'],
+  ['Googleに表示されたページ',J.gsc_content,'docs '+fmt(J.docs_gsc)+' / 国保連エラー '+fmt(J.kok_gsc)],
+  ['うちボットに読まれていないページ',J.gsc_not_crawled,pct(J.gsc_not_crawled,J.gsc_content)],
+  ['生成AI機能に表示されたページ',J.ai_pages,'ボットに読まれたのは '+J.ai_pages_crawled+' ページ'],
+  ['1ページあたりのボットアクセス(中央値)',J.ai_med,'生成AI機能に表示 '+J.ai_med+' / それ以外の表示ページ '+J.other_med]
+ ].map(r=>[r[0],fmt(r[1]),r[2]])))})();
+ $('t3').appendChild(table(['ページ','ボット','Google表示','クリック','生成AI機能'],D.toppages.map(x=>[x.p,fmt(x.bot),fmt(x.imp),fmt(x.clk),fmt(x.ai)]),{path:1}));
+ $('t6').appendChild(table(['ページ','生成AI機能','Google表示','クリック','ボット'],D.aitop.map(x=>[x.p,fmt(x.ai),fmt(x.imp),fmt(x.clk),fmt(x.bot)]),{path:1}));
+ $('qnote').textContent='上位クエリ'+S.allq+'件のうち'+S.codeq+'件がエラーコードそのものです。';
+ const wq=D.wq;$('t5').appendChild(table(['上位のクエリ(表示回数順)','表示回数'],wq.map(q=>[q[0],fmt(q[1])])))})();
+
+// ---- chart 4 & 5 line / columns
+function lineChart(host,series,W,H,keys,tipTitle){const m={l:48,r:56,t:14,b:30};const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':tipTitle});host.appendChild(svg);
+ const rows=D.gdaily,n=rows.length,mx=niceMax(Math.max(...rows.map(r=>r.i)));axisY(svg,W,H,m,mx,4);const ph=H-m.t-m.b,xs=i=>m.l+(W-m.l-m.r)*i/(n-1),ys=v=>m.t+ph*(1-v/mx);
+ rows.forEach((r,i)=>{if(i%3===0)txt(svg,xs(i),H-m.b+16,r.d.slice(5).replace('-','/'),{'text-anchor':'middle'})});
+ series.forEach(s=>{const p=rows.map((r,i)=>(i?'L':'M')+xs(i)+','+ys(r[s.k])).join(' ');el('path',{d:p,fill:'none',stroke:s.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+  const l=rows[n-1];el('circle',{cx:xs(n-1),cy:ys(l[s.k]),r:4,fill:s.c,stroke:'var(--surface)','stroke-width':2},svg);txt(svg,xs(n-1)+9,ys(l[s.k])+4,fmt(l[s.k]),{style:'fill:var(--ink)'})});
+ const cross=el('line',{y1:m.t,y2:m.t+ph,stroke:'var(--axis)','stroke-width':1,visibility:'hidden'},svg);const dots=series.map(s=>el('circle',{r:4,fill:s.c,stroke:'var(--surface)','stroke-width':2,visibility:'hidden'},svg));
+ const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:ph,fill:'transparent',tabindex:0},svg);
+ function at(i,e){const r=rows[i];cross.setAttribute('x1',xs(i));cross.setAttribute('x2',xs(i));cross.setAttribute('visibility','visible');dots.forEach((d,j)=>{d.setAttribute('cx',xs(i));d.setAttribute('cy',ys(r[series[j].k]));d.setAttribute('visibility','visible')});showTip(e,r.d,series.map(s=>({c:s.c,n:s.n,v:fmt(r[s.k])})))}
+ hit.addEventListener('pointermove',e=>{const b=hit.getBoundingClientRect();const f=(e.clientX-b.x)/b.width;at(Math.max(0,Math.min(n-1,Math.round(f*(n-1)))),e)});
+ hit.addEventListener('pointerleave',()=>{cross.setAttribute('visibility','hidden');dots.forEach(d=>d.setAttribute('visibility','hidden'));hideTip()})}
+legend('lg4',[['表示回数(通常検索)','var(--s1)',1],['表示回数(生成AI機能)','var(--s3)',1]]);
+lineChart($('c4'),[{k:'i',n:'通常検索',c:'var(--s1)'},{k:'ai',n:'生成AI機能',c:'var(--s3)'}],960,280,0,'日別の表示回数');
+$('t4').appendChild(table(['日付','表示回数','生成AI機能','クリック','平均掲載順位'],D.gdaily.map(r=>[r.d,fmt(r.i),fmt(r.ai),fmt(r.c),r.pos.toFixed(1)])));
+(function(){const W=480,H=230,m={l:36,r:6,t:14,b:30},rows=D.gdaily;const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'日別のクリック数'});$('c5').appendChild(svg);
+ const mx=niceMax(Math.max(...rows.map(r=>r.c)));axisY(svg,W,H,m,mx,mx%4?5:4);const n=rows.length,bw=(W-m.l-m.r)/n,ph=H-m.t-m.b,bar=Math.min(24,bw-3);
+ rows.forEach((r,i)=>{const cx=m.l+bw*i+bw/2,hh=ph*r.c/mx;const p=el('path',{d:hh>0?`M${cx-bar/2},${m.t+ph} v-${Math.max(0,hh-3)} a3,3 0 0 1 3,-3 h${bar-6} a3,3 0 0 1 3,3 v${Math.max(0,hh-3)} z`:'M0,0',fill:'var(--s1)'},svg);
+  if(i%4===0)txt(svg,cx,H-m.b+16,r.d.slice(5).replace('-','/'),{'text-anchor':'middle'});
+  const hit=el('rect',{x:m.l+bw*i,y:m.t,width:bw,height:ph,fill:'transparent',tabindex:0},svg);const rw=()=>[{n:'クリック',v:fmt(r.c)},{n:'表示回数',v:fmt(r.i)}];
+  hit.addEventListener('pointermove',e=>{p.setAttribute('opacity',.8);showTip(e,r.d,rw())});hit.addEventListener('pointerleave',()=>{p.removeAttribute('opacity');hideTip()})})})();
+
+}
+const sel=$('ym');Object.keys(DATA).sort().reverse().forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=LABEL[k];sel.appendChild(o)});
+sel.addEventListener('change',()=>{render(sel.value);try{history.replaceState(null,'','#'+sel.value)}catch(e){}});
+const hv=(location.hash||'').slice(1);if(DATA[hv])sel.value=hv;
+render(sel.value);
+</script>
+</body></html>
