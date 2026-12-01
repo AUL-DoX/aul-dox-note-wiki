@@ -17,7 +17,7 @@ const links = [
   <div class="owl-hero">
     <img src="/images/aul-owl-hero.jpg" width="1600" height="600" alt="静かにこちらを見つめるフクロウ" fetchpriority="high" />
   </div>
-  {home && <div class="container home-intro"><p>AUL DoXは、医療・介護・障がい福祉を中心に、<br class="desktop-break" />データ分析やAI・業務ツールを設計・開発する<br class="desktop-break" />AIアーキテクトです。</p></div>}
+  {home && <div class="container home-intro"><p>AUL DoXは、医療・介護・障がい福祉を中心に、<br class="desktop-break" />データ分析やAI・業務ツールを設計・開発する<br class="desktop-break" />介護福祉FDE / AIアーキテクトです。</p></div>}
   <nav class="container primary-nav" aria-label="主要ナビゲーション">
     {links.map(([label, href]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
   </nav>
