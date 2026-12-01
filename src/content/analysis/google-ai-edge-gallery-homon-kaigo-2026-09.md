@@ -10,7 +10,7 @@ tags:
   - 業務マニュアル
   - LLM
   - Gemma
-date: 2026-09-27
+date: 2026-12-01
 draft: false
 ---
 
