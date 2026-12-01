@@ -4,7 +4,7 @@ description: "クラウドAIに個人情報を送れない訪問介護の現場�
 category: "projects"
 tags:
   - 訪問介護
-  - Google AI Edge Gallery
+  - GoogleAIEdgeGallery
   - オンデバイスAI
   - 介護DX
   - 業務マニュアル
@@ -250,3 +250,7 @@ draft: false
 クラウドAIには載せられない機微な介護情報も、Google AI Edge Gallery × Google ドキュメント/Word原本管理を組み合わせることで、**情報漏洩のリスクを完全に排除しながら、新人が片手で疑問を解消できる「専用のポケット辞書」が完成**します。
 
 費用もかからず、手持ちのスマートフォン（iPhone / Android）ですぐに始められる介護DXの第一歩として、ぜひ事業所で試してみてください。
+
+---
+
+[#訪問介護](/tags/%E8%A8%AA%E5%95%8F%E4%BB%8B%E8%AD%B7/) [#GoogleAIEdgeGallery](/tags/GoogleAIEdgeGallery/) [#オンデバイスAI](/tags/%E3%82%AA%E3%83%B3%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9AI/) [#介護DX](/tags/%E4%BB%8B%E8%AD%B7DX/) [#業務マニュアル](/tags/%E6%A5%AD%E5%8B%99%E3%83%9E%E3%83%8B%E3%83%A5%E3%82%A2%E3%83%AB/) [#LLM](/tags/LLM/) [#Gemma](/tags/Gemma/)
