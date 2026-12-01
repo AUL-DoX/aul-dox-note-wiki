@@ -1,5 +1,14 @@
 ---
 import WikiLayout from '../../layouts/WikiLayout.astro';
+const badges = [
+  ['workspace-core-services.png', 'Google Workspace Core Services', 1000, 909],
+  ['workspace-security.png', 'Google Workspace Security', 1000, 909],
+  ['workspace-data-governance.png', 'Google Workspace Data Governance', 1000, 909],
+  ['workspace-user-resource-management.png', 'Google Workspace User and Resource Management', 1000, 909],
+  ['workspace-troubleshooting.png', 'Google Workspace Troubleshooting', 1000, 909],
+  ['secure-enterprise-ai-agents.png', 'Secure Enterprise AI Agents', 1000, 909],
+  ['share-data-google-data-cloud.png', 'Share Data using Google Data Cloud', 1000, 667],
+];
 ---
 
 <WikiLayout title="運営者 | AUL DoX" description="AUL DoXの運営者情報です。">
@@ -16,6 +25,14 @@ import WikiLayout from '../../layouts/WikiLayout.astro';
       <div><dt>介護・障がい福祉経歴</dt><dd>訪問介護、定期巡回、生活介護、居宅介護、重度訪問介護、就労継続支援事業所（A型、B型）。介護・障がい福祉の管理者、サービス管理責任者、サービス提供責任者</dd></div>
       <div><dt>資格</dt><dd>介護福祉士実務者研修修了、サービス管理責任者修了、行動援護従事者修了、同行援護従事者修了、Google AI Essentials修了、Google Prompting Essentials修了、社会人のためのデータサイエンス演習修了、介護ITインストラクター修了、Google Cloud Skills Boost：Google Workspace Core Services／Google Workspace Security／Google Workspace Data Governance／Google Workspace User and Resource Management／Google Workspace Troubleshooting／Secure Enterprise AI Agents（以上Completion Badge）、Share Data using Google Data Cloud（Skill Badge）の各バッジ取得</dd></div>
     </dl>
+
+    <section>
+      <h2>取得バッジ</h2>
+      <p>Google Cloud Skills Boostで取得したバッジです。</p>
+      <ul class="badge-list">
+        {badges.map(([file, name, w, h]) => <li><img src={`/images/badges/${file}`} width={w} height={h} alt={`${name}のバッジ`} loading="lazy" /></li>)}
+      </ul>
+    </section>
 
     <section>
       <h2>AUL DoXについて</h2>
