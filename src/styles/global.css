@@ -1022,6 +1022,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .header-inner { min-height: 128px; padding-block: 24px; flex-direction: row; align-items: center; }
 .brand { font-size: clamp(1.25rem, 3vw, 1.85rem); letter-spacing: .02em; }
 .brand-tagline { margin: 5px 0 0; font-size: .85rem; color: var(--muted); }
+.brand-role { margin: 3px 0 0; font-size: .85rem; font-weight: 700; color: #24523a; letter-spacing: .02em; }
 .header-note-button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 0 0 auto; height: 44px; padding: 0 18px; border: 1px solid #222; border-radius: 999px; background: #222; color: #fff; font-weight: 700; white-space: nowrap; text-decoration: none; }
 .header-note-button:hover { background: #fff; color: #222; }
 .owl-hero { max-width: 1600px; margin-inline: auto; background: #eee; }
@@ -1108,6 +1109,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 640px) {
   .header-inner { gap: 12px; min-height: 112px; }
   .brand-tagline { max-width: 29em; font-size: .75rem; }
+  .brand-role { font-size: .75rem; }
   .primary-nav { gap: 12px 22px; font-size: 1rem; }
   .contact-grid { grid-template-columns: 1fr; }
   .operator-profile div { grid-template-columns: 1fr; gap: 6px; }
