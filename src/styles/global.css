@@ -1022,9 +1022,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .header-inner { min-height: 128px; padding-block: 24px; flex-direction: row; align-items: center; }
 .brand { font-size: clamp(1.25rem, 3vw, 1.85rem); letter-spacing: .02em; }
 .brand-tagline { margin: 5px 0 0; font-size: .85rem; color: var(--muted); }
-.badge-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.badge-list img { display: block; width: auto; height: 132px; }
-@media (max-width: 640px) { .badge-list { gap: 12px; } .badge-list img { height: 104px; } }
+.badge-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.badge-thumb { padding: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; }
+.badge-thumb img { display: block; width: auto; height: 64px; max-width: 100%; border-radius: 6px; transition: transform .15s; }
+.badge-thumb:hover img, .badge-thumb:focus-visible img { transform: scale(1.06); }
+.badge-dialog { max-width: min(92vw, 520px); padding: 0; border: 0; border-radius: 12px; background: #fff; }
+.badge-dialog::backdrop { background: rgba(0,0,0,.6); }
+.badge-dialog img { display: block; width: 100%; height: auto; }
+.badge-close { position: absolute; top: 6px; right: 8px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 1.25rem; cursor: pointer; }
 .brand-role { margin: 3px 0 0; font-size: .85rem; font-weight: 700; color: #24523a; letter-spacing: .02em; }
 .header-note-button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 0 0 auto; height: 44px; padding: 0 18px; border: 1px solid #222; border-radius: 999px; background: #222; color: #fff; font-weight: 700; white-space: nowrap; text-decoration: none; }
 .header-note-button:hover { background: #fff; color: #222; }

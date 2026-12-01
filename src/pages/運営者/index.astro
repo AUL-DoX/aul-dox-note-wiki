@@ -30,8 +30,14 @@ const badges = [
       <h2>取得バッジ</h2>
       <p>Google Cloud Skills Boostで取得したバッジです。</p>
       <ul class="badge-list">
-        {badges.map(([file, name, w, h]) => <li><img src={`/images/badges/${file}`} width={w} height={h} alt={`${name}のバッジ`} loading="lazy" /></li>)}
+        {badges.map(([file, name, w, h]) => (
+          <li><button type="button" class="badge-thumb" data-full={`/images/badges/${file}`} data-name={name} aria-label={`${name}のバッジを拡大表示`}><img src={`/images/badges/${file}`} width={w} height={h} alt={`${name}のバッジ`} loading="lazy" /></button></li>
+        ))}
       </ul>
+      <dialog class="badge-dialog" aria-label="バッジの拡大表示">
+        <form method="dialog"><button class="badge-close" aria-label="閉じる">×</button></form>
+        <img alt="" />
+      </dialog>
     </section>
 
     <section>
@@ -49,3 +55,17 @@ const badges = [
     </section>
   </article>
 </WikiLayout>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.badge-dialog');
+  const big = dialog?.querySelector('img');
+  document.querySelectorAll<HTMLButtonElement>('.badge-thumb').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!dialog || !big) return;
+      big.src = btn.dataset.full ?? '';
+      big.alt = `${btn.dataset.name ?? ''}のバッジ`;
+      dialog.showModal();
+    });
+  });
+  dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+</script>
