@@ -25,7 +25,7 @@ export async function getAnalysisEntries() {
   const all = await getCollection('analysis');
   // テンプレート（templates/）の【…】が残ったまま公開しようとしたら、ビルドを止める。
   const unfinished = all.filter(
-    (entry) => entry.data.draft !== true && /【/.test(`${entry.data.title}${entry.data.description}${entry.body ?? ''}`),
+    (entry) => entry.data.draft !== true && /【/.test(`${entry.data.title}${entry.data.description}${(entry.body ?? '').replace(/^(`{3,}|~{3,})[\s\S]*?^\1/gm, '')}`),
   );
   if (unfinished.length > 0 && !import.meta.env.DEV) {
     throw new Error(`テンプレートの【…】が残っています（公開前に書き換える）: ${unfinished.map((e) => e.id).join(', ')}`);
