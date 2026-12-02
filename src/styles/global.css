@@ -611,6 +611,15 @@ h3 {
   padding-top: 18px;
 }
 
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
 .note-articles {
   border: 1px solid var(--border);
   border-radius: 8px;
