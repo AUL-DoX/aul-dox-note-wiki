@@ -1,0 +1,38 @@
+---
+import WikiLayout from '../../../layouts/WikiLayout.astro';
+
+const noteUrl = 'https://note.com/chic_wren6567/n/nd7eac4ecbd12';
+---
+<WikiLayout title="AUL CareYomine Pro | AUL DoX Suite" description="LIFEのデータから、運営会議・カンファレンス・ご家族への説明に使う文案をAIで下書きできる、介護事業所向けのダッシュボードです。">
+  <article class="article">
+    <p class="eyebrow">Suite / 2026年12月</p>
+    <h1>AUL CareYomine Pro</h1>
+    <p class="lead">LIFE（科学的介護情報システム）のデータを、読むところから伝えるところまで。会議やご家族への説明の下書きづくりをAIが手伝う、介護事業所向けのダッシュボードです。</p>
+
+    <h2>Basic版との違い</h2>
+    <p><a href="/suite/202612/careyomine/">Basic版</a>は、利用者の状態変化やケアの記録を画面で確認するためのものです。Pro版は、その同じデータからAIで文案を作る機能を加えています。保存用シートの構成は共通なので、Basic版で蓄えた利用者マスタ・評価履歴・ケア介入の記録を引き継げます。</p>
+
+    <h2>Pro版でできること</h2>
+    <ul>
+      <li>施設全体の集計をもとに、月次経営サマリー（今月の総評、加算・収益面の優先事項、空床や重度化への備え、翌月のケア方針）を下書きし、A4の会議資料として出力できます。</li>
+      <li>利用者ごとの評価履歴から、専門職向けとご家族向けの2種類の文章を同時に作れます。ご家族向けは、専門用語を抑えた表現になります。</li>
+    </ul>
+
+    <h2>しくみ</h2>
+    <ul>
+      <li>Google Apps Scriptで動くWebアプリで、データはGoogleスプレッドシートに保存します。</li>
+      <li>AI機能はGemini APIを使います。APIキーは事業所でご用意いただき、スクリプトプロパティに設定します。</li>
+      <li>AIへの送信時には、氏名・利用者ID・被保険者番号を除く設計です。</li>
+    </ul>
+
+    <h2>ご利用にあたって</h2>
+    <p>AIが作るのは下書きです。職員が元の記録と照らし合わせ、文面を整えてからお使いください。加算の金額や空床数は目安の試算です。</p>
+    <p>ケア介入メモの自由記述はAIに送られる可能性があるため、個人名などの識別情報を書かないでください。実データを扱う場合は、Google Workspaceの組織アカウントでの運用をおすすめします。公開範囲と閲覧・編集権限を必要な職員に限定し、送信する項目と利用条件を事業所内で確認してください。</p>
+
+    <h2>ご購入</h2>
+    <p>Gemini APIの利用料とGoogle Workspaceの契約費用は、製品の価格とは別に事業所のご負担です。導入サポートは別途有料で承ります。お申し込みの手順と価格は、noteの記事でご案内しています。</p>
+    <p><a class="note-button" href={noteUrl} target="_blank" rel="noopener noreferrer">ツールのご購入は、こちら（note）</a></p>
+
+    <p><a href="/suite/">Suiteの一覧へ戻る</a></p>
+  </article>
+</WikiLayout>

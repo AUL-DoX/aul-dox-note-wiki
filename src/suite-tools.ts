@@ -23,6 +23,14 @@ export interface SuiteTool {
 
 export const suiteTools: SuiteTool[] = [
   {
+    slug: 'aul-careyomine-pro',
+    name: 'AUL CareYomine Pro',
+    summary:
+      'LIFEのデータから、運営会議・カンファレンス・ご家族への説明に使う文案をAIで下書きするGASダッシュボード。',
+    pageUrl: '/suite/202612/careyomine-pro/',
+    keywords: ['LIFE', '科学的介護', 'CareYomine', 'Pro', 'Gemini', 'GAS'],
+  },
+  {
     slug: 'aul-careyomine-basic',
     name: 'AUL CareYomine Basic',
     summary:

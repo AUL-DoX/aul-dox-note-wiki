@@ -19,6 +19,13 @@ export const siteUpdates: SiteUpdate[] = [
   {
     type: 'Suite',
     date: '2026-12-04',
+    title: 'AUL CareYomine Proの紹介ページ',
+    description: 'LIFEのデータから会議や説明の文案をAIで下書きするPro版と、Basic版との違いを紹介します。',
+    href: '/suite/202612/careyomine-pro/',
+  },
+  {
+    type: 'Suite',
+    date: '2026-12-04',
     title: 'AUL CareYomine Basicの紹介ページ',
     description: 'LIFEのデータをケアと経営の判断に活かす介護事業所向けダッシュボードを紹介します。',
     href: '/suite/202612/careyomine/',
