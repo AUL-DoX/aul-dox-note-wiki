@@ -1,0 +1,35 @@
+---
+import WikiLayout from '../../../layouts/WikiLayout.astro';
+
+const noteUrl = 'https://note.com/chic_wren6567/n/n835c19348555';
+---
+<WikiLayout title="AI-ACP支援システム | AUL DoX Suite" description="日々の観察記録から状態の変化を振り返り、ACP（アドバンス・ケア・プランニング）の話し合いにつなげるGoogle Apps Script版の支援ツールです。">
+  <article class="article">
+    <p class="eyebrow">Suite / 2026年12月</p>
+    <h1>AI-ACP支援システム</h1>
+    <p class="lead">毎日の観察記録を、ご本人の思いを聞き直すきっかけに。介護施設・病院・訪問看護などで、ACP（アドバンス・ケア・プランニング）の話し合いを支えるツールです。</p>
+
+    <h2>できること</h2>
+    <ul>
+      <li>利用者ごとの看護・介護記録を残せます。食事摂取量、活動の様子、気づいたことなどが対象です。</li>
+      <li>直近の記録（最大10件）をGemini APIが読み取り、状態の要約、リスクの目安（0〜10と高・中・低）、ACPの進め方の案、声かけの例を示します。</li>
+      <li>一覧画面で、リスクの区分や未分析の方を絞り込めます。個人ごとの画面では、食事摂取量の移り変わりと最近の記録を見返せます。</li>
+    </ul>
+
+    <h2>しくみ</h2>
+    <ul>
+      <li>Google Apps Scriptで動き、データはGoogleスプレッドシートに保存します。</li>
+      <li>Gemini APIのキーは画面側のコードに置かず、スクリプトプロパティで管理します。</li>
+      <li>ご利用にはGoogle WorkspaceのアカウントとGemini APIキーが必要です。APIの利用料金がかかる場合があります。</li>
+    </ul>
+
+    <h2>ご利用にあたって</h2>
+    <p>AIが示す要約や点数は、診断や方針の決定を行うものではありません。元の記録を職員が読み直し、ご本人・ご家族との対話や多職種での検討に役立ててください。導入時は、まずダミーデータでお試しください。</p>
+
+    <h2>ご購入</h2>
+    <p>お申し込みの手順と価格は、noteの記事でご案内しています。</p>
+    <p><a class="note-button" href={noteUrl} target="_blank" rel="noopener noreferrer">ツールのご購入は、こちら（note）</a></p>
+
+    <p><a href="/suite/">Suiteの一覧へ戻る</a></p>
+  </article>
+</WikiLayout>

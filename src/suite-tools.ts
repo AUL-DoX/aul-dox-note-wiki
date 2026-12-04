@@ -2,7 +2,7 @@
 // 1件足すだけで、/suite/ の一覧・サイトマップ外のサイト内検索に反映される。
 //
 // 方針：
-//   ・個別ページは作らず、「ツール名」と「機能（1〜2文）」だけを載せる。
+//   ・原則として個別ページは作らず（販売中のツールは pageUrl で紹介ページを持てる）、「ツール名」と「機能（1〜2文）」だけを載せる。
 //     動作環境や使い方のような、環境の変化（AI連携・OS・ライブラリ）で古くなりやすい情報は書かない。
 //   ・ダウンロードや利用方法は各ツールのnote解説記事に任せ、このサイトにはダウンロードリンクを載せない。
 //   ・書くのは、ソースコードや実機で確認できた事実だけにする（安全性の断定や未確認の実績は書かない）。
@@ -17,9 +17,19 @@ export interface SuiteTool {
   keywords: string[];
   /** 解説するnote記事（あれば）。一覧に「解説記事」リンクとして出る */
   noteUrl?: string;
+  /** サイト内の紹介ページ（あれば）。一覧に「紹介ページ」リンクとして出る */
+  pageUrl?: string;
 }
 
 export const suiteTools: SuiteTool[] = [
+  {
+    slug: 'ai-acp-support',
+    name: 'AI-ACP支援システム',
+    summary:
+      '日々の観察記録をGemini APIで分析し、ACPの話し合いのきっかけづくりを支援するGASツール。',
+    pageUrl: '/suite/202612/ai-acp/',
+    keywords: ['ACP', '人生会議', '看護記録', 'GAS', 'Gemini'],
+  },
   {
     slug: 'pdf-one-click-print',
     name: 'PDF One Click Print',

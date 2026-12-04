@@ -94,7 +94,7 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
     sectionLabel: 'Suite',
     title: tool.name,
     description: tool.summary,
-    href: `/suite/#tool-${tool.slug}`,
+    href: tool.pageUrl ?? `/suite/#tool-${tool.slug}`,
     searchText: [tool.name, tool.summary, ...tool.keywords].join(' '),
   }));
 

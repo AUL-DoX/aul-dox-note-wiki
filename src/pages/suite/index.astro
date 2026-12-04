@@ -17,6 +17,7 @@ import { suiteTools } from '../../suite-tools';
           <strong>{tool.name}</strong>
           <span>
             {tool.summary}
+            {tool.pageUrl && (<> <a href={tool.pageUrl}>紹介ページ</a></>)}
             {tool.noteUrl && (<> <a href={tool.noteUrl} target="_blank" rel="noopener noreferrer">解説記事（note）</a></>)}
           </span>
         </li>
