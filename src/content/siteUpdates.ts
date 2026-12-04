@@ -17,6 +17,13 @@ export interface SiteUpdate {
 
 export const siteUpdates: SiteUpdate[] = [
   {
+    type: 'Suite',
+    date: '2026-12-04',
+    title: 'AI-ACP支援システムの紹介ページ',
+    description: '日々の観察記録からACPの話し合いにつなげる支援ツールを紹介します。',
+    href: '/suite/202612/ai-acp/',
+  },
+  {
     type: 'Data',
     date: '2026-10-31',
     title: '給付費等実態統計・月報（令和8年7月審査分）27表',
