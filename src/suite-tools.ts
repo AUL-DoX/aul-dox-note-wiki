@@ -23,6 +23,14 @@ export interface SuiteTool {
 
 export const suiteTools: SuiteTool[] = [
   {
+    slug: 'aul-careyomine-basic',
+    name: 'AUL CareYomine Basic',
+    summary:
+      'LIFE提出用のCSVを取り込み、利用者ごとの状態変化と事業所全体の傾向を確認するGASダッシュボード。',
+    pageUrl: '/suite/202612/careyomine/',
+    keywords: ['LIFE', '科学的介護', 'ADL', 'BMI', 'CareYomine', 'GAS'],
+  },
+  {
     slug: 'ai-acp-support',
     name: 'AI-ACP支援システム',
     summary:

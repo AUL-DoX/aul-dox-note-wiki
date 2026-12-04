@@ -19,6 +19,13 @@ export const siteUpdates: SiteUpdate[] = [
   {
     type: 'Suite',
     date: '2026-12-04',
+    title: 'AUL CareYomine Basicの紹介ページ',
+    description: 'LIFEのデータをケアと経営の判断に活かす介護事業所向けダッシュボードを紹介します。',
+    href: '/suite/202612/careyomine/',
+  },
+  {
+    type: 'Suite',
+    date: '2026-12-04',
     title: 'AI-ACP支援システムの紹介ページ',
     description: '日々の観察記録からACPの話し合いにつなげる支援ツールを紹介します。',
     href: '/suite/202612/ai-acp/',

@@ -61,6 +61,7 @@ export async function GET() {
   addUrl('/data/', latestOf(dashboardDates), '0.8');
   addUrl('/suite/', updatesOf('Suite'), '0.7');
   addUrl('/suite/202612/ai-acp/', null, '0.6');
+  addUrl('/suite/202612/careyomine/', null, '0.6');
   // 以下は内容がほぼ変わらない固定ページ。lastmod は出さない。
   addUrl('/お問い合わせ/', null, '0.7');
   addUrl('/お問い合わせ/general/', null, '0.6');

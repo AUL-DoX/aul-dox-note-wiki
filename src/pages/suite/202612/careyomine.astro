@@ -1,0 +1,37 @@
+---
+import WikiLayout from '../../../layouts/WikiLayout.astro';
+
+const noteUrl = 'https://note.com/chic_wren6567/n/n84da5de589ba';
+---
+<WikiLayout title="AUL CareYomine Basic | AUL DoX Suite" description="LIFE提出用のCSVを取り込み、利用者ごとの変化と事業所全体の傾向を確認できる、介護事業所向けのダッシュボードです。">
+  <article class="article">
+    <p class="eyebrow">Suite / 2026年12月</p>
+    <h1>AUL CareYomine Basic</h1>
+    <p class="lead">LIFE（科学的介護情報システム）への提出用に集めたデータを、ケア会議と事業所運営の材料に。介護事業所向けの科学的介護ダッシュボードです。</p>
+
+    <h2>できること</h2>
+    <ul>
+      <li>LIFEのCSV（科学的介護推進体制加算・様式1準拠）と、被保険者番号・氏名の対応表CSVをドラッグ＆ドロップで取り込み、利用者ごとの評価履歴にまとめます。</li>
+      <li>バーセル指数（ADL）の合計とBMIを計算し、注意して見たい方の一覧や、利用者ごとの推移を表示します。</li>
+      <li>ケアを見直した内容を介入メモに残し、その後の変化を振り返れます。時系列の情報はA4で出力できます。</li>
+      <li>経営コックピットでは、ADL維持等加算Ⅱや栄養・口腔関連の加算の月額の目安と、想定空床数を確認できます。</li>
+    </ul>
+
+    <h2>しくみ</h2>
+    <ul>
+      <li>Google Apps Scriptで動くWebアプリで、データはGoogleスプレッドシートに保存します。</li>
+      <li>CSVの文字コード（Shift-JIS／UTF-8）は自動で判別します。</li>
+      <li>Basic版の集計と注意対象の抽出はルールにもとづく処理で、外部のAI APIへデータを送る処理は組み込んでいません。</li>
+    </ul>
+
+    <h2>ご利用にあたって</h2>
+    <p>加算の金額や空床数は目安の試算です。算定の可否は、対象サービスの要件・届出・記録を確認して判断してください。画面に示す変化の判定も、体調や生活の様子と合わせて職員が読み取る前提です。</p>
+    <p>まずはサンプルデータでお試しください。実データを扱う場合は、事業所が管理するGoogle Workspaceでの運用をおすすめします。Webアプリとスプレッドシートの閲覧権限は、担当者や組織内に限定してください。</p>
+
+    <h2>ご購入</h2>
+    <p>AIによる要約を加えたPro版もあります。Pro版で使うGemini APIは事業所でご用意いただき、API利用料と、ご希望の場合の導入サポートは別途有料です。お申し込みの手順と価格は、noteの記事でご案内しています。</p>
+    <p><a class="note-button" href={noteUrl} target="_blank" rel="noopener noreferrer">ツールのご購入は、こちら（note）</a></p>
+
+    <p><a href="/suite/">Suiteの一覧へ戻る</a></p>
+  </article>
+</WikiLayout>
