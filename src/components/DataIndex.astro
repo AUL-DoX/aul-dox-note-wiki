@@ -81,7 +81,7 @@ const active = tabs.some((t) => t.slug === Astro.props.active) ? Astro.props.act
       <h1>データ分析</h1>
       <p>厚生労働省統計等をもとにした、AUL DoXのデータ分析ダッシュボード・レポートの一覧です。</p>
       <aside class="data-provenance-note" aria-labelledby="data-provenance-heading">
-        <h2 id="data-provenance-heading">分析の来歴を確認できます</h2>
+        <h2 id="data-provenance-heading"><span class="data-cr-pin"><img src="/images/content-credentials-pin.jpg" alt="Content Credentials" width="96" height="48" /></span>分析の来歴を確認できます</h2>
         <p>AUL DoX Data では、対応する分析レポートに Content Credentials（コンテンツクレデンシャル）を順次追加しています。各レポートの「来歴」ボタンから、何を分析したか、使用したデータと分析ツール、発行者、記録されている場合は分析日時を確認できます。署名付き来歴票と、署名の検証結果も確認できます。</p>
       </aside>
     </div>
@@ -241,8 +241,28 @@ const active = tabs.some((t) => t.slug === Astro.props.active) ? Astro.props.act
       font-size: 0.95rem;
     }
     .data-provenance-note h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       margin: 0 0 6px;
       font-size: 1rem;
+    }
+    .data-cr-pin {
+      position: relative;
+      flex: none;
+      width: 30px;
+      height: 30px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .data-cr-pin img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 96px;
+      height: 48px;
+      max-width: none;
     }
     .data-provenance-note p {
       margin: 0;
