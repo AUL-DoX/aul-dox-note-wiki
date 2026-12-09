@@ -17,10 +17,6 @@
 .aul-summary-web .aul-sw-htitle{font-size:clamp(18px,2.6vw,24px);font-weight:800;line-height:1.4}
 .aul-summary-web .aul-sw-tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
 .aul-summary-web .aul-sw-tag{font-size:11.5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#cfdae4;padding:4px 11px;border-radius:999px;font-weight:600}
-.aul-summary-web .aul-sw-prov{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 14px 6px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:13px;font-weight:700;text-decoration:none}
-.aul-summary-web .aul-sw-prov:hover{background:rgba(255,255,255,.16)}
-.aul-summary-web .aul-sw-prov:focus-visible{outline:3px solid #9fd6cb;outline-offset:3px}
-.aul-summary-web .aul-sw-prov img{width:20px;height:20px;display:block}
 .aul-summary-web .aul-sum-doc{background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 var(--r) var(--r);box-shadow:var(--shadow);padding:28px 32px 32px}
 .aul-summary-web .aul-sum-doc h2{font-size:17px;font-weight:800;color:var(--ink);margin:26px 0 12px;padding-left:12px;border-left:4px solid var(--teal);line-height:1.4}
 .aul-summary-web .aul-sum-doc h2:first-of-type{margin-top:8px}
@@ -54,8 +50,7 @@
   <div class="aul-sw-eyebrow">エグゼクティブサマリー</div>
   <div class="aul-sw-htitle">統計表第１表 受給者数，月・年齢階級・介護予防サービス種類・要支援状態区分別</div>
   <div class="aul-sw-tags"><span class="aul-sw-tag">令和7（2025）年5月審査分～令和8（2026）年4月審査分</span><span class="aul-sw-tag">統計表第1表</span><span class="aul-sw-tag">全国・月別</span></div>
-<div><a class="aul-sw-prov" href="/downloads/provenance/r7-kyufu-zenkoku-dai1/r7-kyufu-zenkoku-dai1_provenance.pdf" target="_blank" rel="noopener"><img src="/downloads/provenance/r7-kyufu-zenkoku-dai1/provenance-pin.png" alt="" width="20" height="20">分析来歴証明書（PDF）</a></div>
-</div>
+<a href="#analysis-provenance-r7-dai1" style="display:inline-block;margin-top:12px;padding:6px 14px;border:1px solid #8bb3a9;border-radius:8px;background:#eff8f5;color:#124b41;font-weight:700">分析来歴証明書</a></div>
 <article class="aul-sum-doc">
 <h2>概要</h2>
 <blockquote class="aul-sum-quote">令和7（2025）年5月審査分～令和8（2026）年4月審査分の介護予防サービスの受給者数は、月平均で1,002.6千人（約100.3万人）、12か月の累計（各月の合計・延べ）で12,030.7千人です。月別の総数は、令和7年5月の972.1千人から令和8年4月の1,020.4千人へ5.0%増え、最も多い月は令和8年4月（1,020.4千人）、最も少ない月は令和7年5月（972.1千人）です。</blockquote>
@@ -90,6 +85,26 @@
 </ul>
 
 <p class="aul-sw-foot">生成日時: 2026-10-10 16:58</p>
+<section id="analysis-provenance-r7-dai1" aria-labelledby="analysis-provenance-r7-dai1-title">
+  <h2 id="analysis-provenance-r7-dai1-title">分析来歴証明書</h2>
+  <p>このページに掲載した第1表レポート全体の出典、集計方法、確認状況を記載します。</p>
+  <dl>
+    <dt><strong>出典</strong></dt>
+    <dd>厚生労働省「介護給付費等実態統計」第1表（e-Stat）。統計表第１表 受給者数，月・年齢階級・介護予防サービス種類・要支援状態区分別。</dd>
+    <dt><strong>対象期間</strong></dt>
+    <dd>令和7（2025）年5月審査分～令和8（2026）年4月審査分</dd>
+    <dt><strong>使用データと集計方法</strong></dt>
+    <dd>全国の累計表1件と月別表12件（CSV）。受給者数は千人単位で、期間累計は月ごとの受給者数を合計した延べ人数です。</dd>
+    <dt><strong>分析ツール</strong></dt>
+    <dd>AUL 7Pips-welfare REF</dd>
+    <dt><strong>来歴の発行者</strong></dt>
+    <dd>AUL DoX</dd>
+    <dt><strong>人による承認</strong></dt>
+    <dd>未確認</dd>
+    <dt><strong>掲載形式</strong></dt>
+    <dd>電子署名なしのHTML</dd>
+  </dl>
+</section>
 </article>
 </div>
 </div>
