@@ -1,0 +1,19 @@
+---
+import WikiLayout from '../../layouts/WikiLayout.astro';
+import TecReportList from '../../components/TecReportList.astro';
+import { formatTecMonth, getTecReportMonths } from '../../tec-reports';
+
+export function getStaticPaths() {
+  return getTecReportMonths().map((month) => ({ params: { month } }));
+}
+
+const month = Astro.params.month!;
+const label = formatTecMonth(month);
+---
+<WikiLayout wide title={`${label} | AUL DoX Tec Report`} description={`AUL DoX Tec Reportの${label}発行分の一覧です。`}>
+  <section class="page-header">
+    <p class="eyebrow"><a href="/tec-report/">AUL DoX Tec Report</a></p>
+    <h1>{label}</h1>
+  </section>
+  <TecReportList month={month} />
+</WikiLayout>

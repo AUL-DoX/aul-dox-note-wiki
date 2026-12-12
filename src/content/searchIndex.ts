@@ -3,8 +3,9 @@ import { getCategoryBySlug } from './categories';
 import { deepResearchTags, formatYearMonth, getCategoryLabel } from '../data-categories';
 import titleOverrides from '../data-titles.json';
 import { suiteTools } from '../suite-tools';
+import { getTecReportPath, tecReports } from '../tec-reports';
 
-export type SearchSection = 'reference' | 'data' | 'deep-research' | 'suite';
+export type SearchSection = 'reference' | 'data' | 'deep-research' | 'suite' | 'tec-report';
 
 export interface SearchItem {
   section: SearchSection;
@@ -118,5 +119,14 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
     },
   ];
 
-  return [...referenceItems, ...dataItems, ...researchItems, ...suiteItems];
+  const tecReportItems: SearchItem[] = tecReports.map((report) => ({
+    section: 'tec-report',
+    sectionLabel: 'Tec Report',
+    title: report.title,
+    description: report.description,
+    href: getTecReportPath(report),
+    searchText: [report.number, report.title, report.description, ...report.keywords].join(' '),
+  }));
+
+  return [...referenceItems, ...dataItems, ...researchItems, ...suiteItems, ...tecReportItems];
 }

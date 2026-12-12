@@ -1,0 +1,425 @@
+---
+import WikiLayout from '../../../layouts/WikiLayout.astro';
+import { articleLd, breadcrumb } from '../../../seo';
+import { formatTecMonth, getTecReportPath, tecReports } from '../../../tec-reports';
+
+const report = tecReports.find((item) => item.slug === 'tr-2026-001')!;
+const path = getTecReportPath(report);
+const jsonLd = [
+  articleLd({ title: report.title, description: report.description, path, published: report.date, keywords: report.keywords }),
+  breadcrumb([
+    { name: 'AUL DoX', path: '/' },
+    { name: 'AUL DoX Tec Report', path: '/tec-report/' },
+    { name: formatTecMonth(report.month), path: `/tec-report/${report.month}/` },
+    { name: report.number, path },
+  ]),
+];
+
+const note1 = 'https://note.com/chic_wren6567/n/n11d500bccc79';
+const note2 = 'https://note.com/chic_wren6567/n/nf01d2612503a';
+
+const meta = [
+  ['研究・発行主体', 'AUL DoX'],
+  ['研究期間', '2026年10月～11月'],
+  ['発行日', '2026年12月13日'],
+  ['研究分野', 'AIエージェント・データ分析・HITL'],
+  ['研究手法', '比較検証・A/Bテスト・探索的研究'],
+  ['文書区分', '独立技術研究レポート'],
+];
+const questions = [
+  ['RQ1', 'Claude CodeとCodexの分析結果にはどのような違いがあるか'],
+  ['RQ2', 'Skillの明示指定は分析品質を向上させるか'],
+  ['RQ3', '成果物の視覚的品質と数値の正確性は一致するか'],
+  ['RQ4', '人間とAIの認識共有は開発品質に影響するか'],
+];
+const comparison = [
+  ['分析傾向', '複数指標を関連づけた分析', '集計・比較を中心とした分析'],
+  ['成果物', 'HTMLダッシュボード', 'Excelダッシュボード'],
+  ['経営課題の提示', '比較的充実', '限定的'],
+  ['インタラクティブ性', 'あり', '比較的限定的'],
+  ['数値の正確性', '監査上の問題あり', '監査上の問題あり'],
+];
+const skills = [
+  { env: 'Claude Code', items: [['dataviz', 'データ可視化'], ['artifact-design', '成果物の設計']] },
+  { env: 'Codex', items: [['build-dashboard', 'ダッシュボード構築'], ['visualize-data', 'データ可視化'], ['analyze-data-quality', 'データ品質評価'], ['validate-data', 'データ検証']] },
+];
+const hypotheses = [
+  ['H1', 'Skillを明示指定することで分析品質が向上する。'],
+  ['H2', '自動選択では必要なSkillが使用されない可能性がある。'],
+  ['H3', 'Skillの選択方式によって成果物の構成が変化する。'],
+];
+const results = [
+  ['Skillの活用', '確認', '確認'],
+  ['インタラクティブな成果物', '生成', '生成'],
+  ['派生式の独立再計算', '80件一致', '―'],
+  ['原本セル照合', '―', '510件一致'],
+  ['収支差の検算', '―', '最大1円の丸め差'],
+  ['重大な数値不整合', '確認されず', '確認されず'],
+];
+const verdicts = [
+  ['H1', '明示指定による品質向上', '支持されず', '明確な品質向上の証拠がない', 'no'],
+  ['H2', '自動選択によるSkillの欠落', '今回は観測されず', '自動選択でも分析関連Skillが利用された', 'none'],
+  ['H3', '成果物の構成の変化', '差異を観測', '構成に違いはあるが、選択方式との因果関係は特定できない', 'seen'],
+];
+const auditChecks = ['元資料', '単位', '計算式', '指標の定義', '欠測値', 'グラフの表現', '結果の解釈'];
+const structure = [
+  ['WHY', 'なぜ開発・分析するのか'],
+  ['WHO', '誰が利用するのか'],
+  ['WHAT', '何を実現するのか'],
+  ['HOW', 'どのような方法で実現するのか'],
+  ['WHEN', 'いつ利用・実施するのか'],
+  ['WHERE', 'どのような環境で利用するのか'],
+];
+const factors = [
+  ['モデル', '推論・情報処理能力'],
+  ['Skill', '専門的な処理手順'],
+  ['タスクフレーミング', '目的や利用条件の伝達'],
+  ['実行環境', '利用可能な機能や制約'],
+  ['分析監査', '数値・根拠・解釈の検証'],
+  ['HITL', '人間による認識共有と判断'],
+];
+const limitations = [
+  ['対象データ', '訪問介護の経営統計に限定'],
+  ['統計的有意性', '統計的な優位性を主張できる検証設計ではない'],
+  ['評価方法', 'A群とB群で数値の検証方法が異なる'],
+  ['UI・UX', '実ブラウザによる十分な評価ができていない'],
+  ['モデル間比較', 'モデル性能以外の条件を完全には統制していない'],
+  ['5W1Hの効果', '開発効率への影響は今後の検証対象'],
+];
+const metrics = [
+  ['要件整理時間', '開発目的と仕様の確定までの時間'],
+  ['認識差分', '人間の要求とAIの解釈の相違'],
+  ['手戻り回数', '認識違いによる修正回数'],
+  ['開発総時間', '要件整理から完成までの時間'],
+  ['トークン消費量', '開発工程全体のAI利用量'],
+  ['要件充足率', '完成した成果物と要求事項の一致度'],
+  ['監査結果', '成果物の正確性と品質'],
+];
+---
+<WikiLayout wide title={`${report.number} ${report.title} | AUL DoX Tec Report`} description={report.description} jsonLd={jsonLd}>
+  <article class="article tr">
+    <p class="eyebrow"><a href="/tec-report/">AUL DoX Tec Report</a> / <a href={`/tec-report/${report.month}/`}>{formatTecMonth(report.month)}</a></p>
+    <p class="tr-number">Technical Research Report｜{report.number}｜{report.version}</p>
+    <h1>{report.title}</h1>
+    <p class="lead">― Claude CodeとCodexの比較検証から5W1Hプロンプト分析の開発へ ―</p>
+
+    <dl class="tr-grid tr-grid--3 tr-meta">
+      {meta.map(([term, value]) => <div class="tr-box"><dt>{term}</dt><dd>{value}</dd></div>)}
+    </dl>
+
+    <h2>Abstract（要旨）</h2>
+    <p>本研究は、Claude CodeとCodexによる統計データの分析結果の違いを起点として、生成AIエージェントにおけるSkillの選択方式、指示の解釈および成果物の品質について検証したものである。</p>
+    <p>Codexを対象としたA/Bテストでは、Skillの自動選択と明示指定を比較した。その結果、明示指定による明確な品質向上は確認されなかった。</p>
+    <p>一方、両エージェントの初期成果物には監査を必要とする問題が確認された。</p>
+    <p>これらの検証を通じて、AIの分析能力そのものよりも、成果物の監査、人間とAIの目的・要求事項の認識共有が重要であるという新たな研究課題に至った。</p>
+    <p>本研究から、共通分析監査Skill「analysis-audit」および「5W1Hプロンプト分析」プラグインの開発へと発展した。</p>
+    <p class="tr-keywords"><strong>Keywords：</strong>AI Agent, Agent Skills, A/B Testing, 5W1H, Task Framing, HITL, Data Quality</p>
+
+    <h2>1. 研究背景（Background）</h2>
+    <p>生成AIエージェントによるデータ分析では、同一のデータを使用しても、分析の深度、可視化方法、成果物の構成が異なる場合がある。</p>
+    <p>今回、厚生労働省の「令和7年度介護事業経営概況調査 第50表（訪問介護）」を使用して、Claude CodeとCodexによる経営分析を実施した。</p>
+    <p>初期の比較では、Claude Codeの方が経営分析として充実した成果物を生成したと研究者は評価した。</p>
+    <p>しかし、この違いがモデルの能力に起因するのか、Skillの利用方法や指示の解釈に起因するのかは明らかではなかった。</p>
+    <p>そこで、分析品質を左右する要因を検討するため、追加の比較検証を実施した。</p>
+
+    <h2>2. 研究目的（Objective）</h2>
+    <p>本研究では、以下の4点を研究課題とした。</p>
+    <ol class="tr-grid tr-grid--2">
+      {questions.map(([id, text]) => <li class="tr-box tr-numbered"><span class="tr-badge">{id}</span><p>{text}</p></li>)}
+    </ol>
+    <p>なお、RQ4は初期検証から派生した探索的研究課題である。</p>
+
+    <h2>3. 初期比較検証（Initial Experiment）</h2>
+    <h3>3.1 使用データ</h3>
+    <p>厚生労働省「令和7年度介護事業経営概況調査 第50表（訪問介護）」を使用した。</p>
+    <p>分析対象は、経営主体別の収入、支出、給与費、人員配置、生産性などである。</p>
+    <h3>3.2 比較条件</h3>
+    <p>Claude CodeとCodexに同一のExcelファイルを提供し、経営判断に役立つ分析とダッシュボードの作成を求めた。</p>
+    <h3>3.3 初期比較結果</h3>
+    <figure class="tr-figure">
+      <div class="tr-versus">
+        <div class="tr-versus__head" aria-hidden="true"><span class="tr-a">Claude Code</span><span></span><span class="tr-b">Codex</span></div>
+        {comparison.map(([item, claude, codex]) => (
+          <div class="tr-versus__row">
+            <span class="tr-a"><span class="visually-hidden">Claude Code：</span>{claude}</span>
+            <strong>{item}</strong>
+            <span class="tr-b"><span class="visually-hidden">Codex：</span>{codex}</span>
+          </div>
+        ))}
+      </div>
+    </figure>
+    <p>この比較は定性的な観察であり、モデル間の性能差を定量的に証明するものではない。<a href="#ref-1">[1]</a></p>
+
+    <h2>4. Skillの利用状況に関する調査</h2>
+    <p>Claude Codeの実行記録を確認し、分析および成果物の生成に関連するSkillを調査した。</p>
+    <div class="tr-grid tr-grid--2">
+      {skills.map((group, i) => (
+        <section class:list={['tr-box', 'tr-skill', i === 0 ? 'tr-skill--a' : 'tr-skill--b']}>
+          <h3>{group.env}</h3>
+          <ul>{group.items.map(([name, role]) => <li><code>{name}</code><span>{role}</span></li>)}</ul>
+        </section>
+      ))}
+    </div>
+    <p>両環境には、分析や可視化を支援する機能が存在していた。</p>
+    <p>このことから、単純なモデル性能の違いだけではなく、Skillの選択や適用方法について検証する必要があると判断した。</p>
+
+    <h2>5. Skill選択方式のA/Bテスト（Methodology）</h2>
+    <h3>5.1 実験条件</h3>
+    <p>Codexを対象に、Skillの選択方式を変更した比較検証を実施した。</p>
+    <figure class="tr-figure tr-ab">
+      <div class="tr-ab__common"><small>共通条件</small><strong>Codex × 第50表 × 経営分析</strong></div>
+      <div class="tr-ab__fork" aria-hidden="true"></div>
+      <div class="tr-grid tr-grid--2">
+        <div class="tr-box tr-ab__arm tr-ab__arm--a"><span class="tr-badge">A群</span><p>Skillを<strong>自動選択</strong></p></div>
+        <div class="tr-box tr-ab__arm tr-ab__arm--b"><span class="tr-badge">B群</span><p>Skillを<strong>明示指定</strong></p></div>
+      </div>
+      <div class="tr-ab__fork tr-ab__fork--join" aria-hidden="true"></div>
+      <div class="tr-ab__common"><small>検証対象</small><strong>分析・可視化・数値整合性</strong></div>
+    </figure>
+    <p>本検証では、Skillの選択方式を比較対象とした。</p>
+    <h3>5.2 研究仮説</h3>
+    <ul>
+      {hypotheses.map(([id, text]) => <li>{id}：{text}</li>)}
+    </ul>
+
+    <h2>6. 実験結果（Results）</h2>
+    <p>A群では、明示的な指定がなくてもCodexが分析関連のSkillを選択した。</p>
+    <p>B群においても、複数の分析機能を持つ成果物が生成された。</p>
+    <div class="tr-grid tr-grid--2">
+      <div class="tr-stat tr-stat--a"><p>A群｜派生式の独立再計算</p><strong>80 / 80件</strong><p>設定した許容差の範囲内で一致</p></div>
+      <div class="tr-stat tr-stat--b"><p>B群｜原本セルとの照合</p><strong>510 / 510件</strong><p>不一致0件</p></div>
+    </div>
+    <p>両群は異なる検証方法を用いているため、件数や一致率による直接的な優劣比較はできない。</p>
+    <figure class="tr-slide">
+      <figcaption><span>Results</span>評価項目の比較</figcaption>
+      <div class="tr-slide__scroll">
+        <table>
+          <thead><tr><th scope="col">評価項目</th><th scope="col">A群：自動選択</th><th scope="col">B群：明示指定</th></tr></thead>
+          <tbody>{results.map(([item, a, b]) => <tr><th scope="row">{item}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </figure>
+    <p class="tr-verdict">最終監査判定：<strong>PASS WITH CAVEATS（留保付き合格）</strong></p>
+    <p>今回の検証では、Skillの明示指定が分析品質を向上させたとする証拠は得られなかった。<a href="#ref-1">[1]</a></p>
+
+    <h2>7. 研究仮説に対する評価</h2>
+    <ul class="tr-grid tr-grid--3 tr-plain">
+      {verdicts.map(([id, hypothesis, result, reason, tone]) => (
+        <li class:list={['tr-box', 'tr-judge', `tr-judge--${tone}`]}>
+          <span class="tr-badge">{id}</span>
+          <p class="tr-judge__hypothesis">{hypothesis}</p>
+          <strong>{result}</strong>
+          <p>{reason}</p>
+        </li>
+      ))}
+    </ul>
+    <p>Skillの明示指定が不要であると結論づけることはできないが、自動選択でも適切な処理が行われる事例を確認できた。</p>
+
+    <h2>8. 派生研究① 分析監査の必要性</h2>
+    <p>本研究で特に重要であったのは、視覚的に優れたダッシュボードであっても、分析内容が正確であるとは限らないことである。</p>
+    <p>初期成果物には、費用集計、比較指標、金額単位などの問題が確認された。</p>
+    <p>この問題に対処するため、Claude CodeとCodexの両方で利用する分析監査Skill「analysis-audit」を開発した。</p>
+    <figure class="tr-figure">
+      <ol class="tr-flow">
+        <li><small>STEP 1</small><strong>分析工程</strong><p>AIが分析・ダッシュボードを作成</p></li>
+        <li class="tr-flow__main"><small>STEP 2</small><strong>監査工程（analysis-audit）</strong>
+          <ul class="tr-chips">{auditChecks.map((check) => <li>{check}</li>)}</ul>
+        </li>
+        <li><small>STEP 3</small><strong>信頼性の評価</strong><p>問題があれば修正と再検証を求め、STEP 2に戻る</p></li>
+      </ol>
+      <figcaption>図1. 本研究から派生した共通分析監査の設計概念</figcaption>
+    </figure>
+    <p>分析工程と監査工程を分離することで、成果物の信頼性を評価する仕組みを構築することを目指した。</p>
+    <p>ただし、今回のA/Bテストはanalysis-auditの導入以前に実施しているため、その導入効果は本研究の評価対象に含まれていない。</p>
+
+    <h2>9. 派生研究② 5W1Hプロンプト分析</h2>
+    <p>分析結果の違いについて検討する過程で、人間とAIの要求事項の認識に着目した。</p>
+    <p>開発目的が十分に共有されていなければ、AIが技術的に優れた成果物を生成しても、人間が期待していた成果物とは異なる可能性がある。</p>
+    <p>そこで、5W1Hとゴールデンサークルの考え方を組み合わせたプラグインを開発した。</p>
+    <figure class="tr-figure">
+      <ol class="tr-grid tr-grid--3 tr-plain">
+        {structure.map(([key, text], i) => <li class:list={['tr-box', 'tr-w', i === 0 && 'tr-w--why']}><strong>{key}</strong><p>{text}</p>{i === 0 && <small>起点</small>}</li>)}
+      </ol>
+    </figure>
+    <p>v0.2.0ではWHYを起点とし、不足情報の確認、確定事項と仮定の区別、人間による仕様判断を重視した。</p>
+    <figure class="tr-figure">
+      <svg class="tr-vector" viewBox="0 0 360 250" role="img" aria-label="人間の目的とAIの解釈という別々の方向の矢印が、5W1Hによる認識共有を経て、同じ開発方向にそろう概念図">
+        <defs><marker id="tr-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke" /></marker></defs>
+        <g fill="none" stroke-width="5" marker-end="url(#tr-head)">
+          <path d="M20 45 L135 105" stroke="#24523a" />
+          <path d="M20 205 L135 145" stroke="#2f5d8c" />
+          <path d="M238 125 L340 125" stroke="#181818" stroke-width="7" />
+        </g>
+        <rect x="140" y="98" width="92" height="54" rx="10" fill="#fff" stroke="#181818" stroke-width="2" />
+        <g font-size="14" font-weight="700" text-anchor="middle" fill="#181818">
+          <text x="186" y="121">5W1Hで</text><text x="186" y="140">認識共有</text>
+          <text x="62" y="30">人間の目的</text><text x="62" y="234">AIの解釈</text>
+          <text x="292" y="92">開発の方向</text>
+        </g>
+      </svg>
+      <figcaption>図2. 人間とAIの開発ベクトルを一致させる概念モデル。実測結果ではなく設計思想を示す。</figcaption>
+    </figure>
+    <p>本プラグインは、実装を開始する前に人間とAIの認識の差を縮小することを目的としている。</p>
+    <p>これによって開発時の手戻りや総作業時間を削減できる可能性があるが、その効果については今後の研究課題とする。<a href="#ref-2">[2]</a></p>
+
+    <h2>10. 考察（Discussion）</h2>
+    <p>今回の研究を通じて、生成AIエージェントの成果物を評価する際には、モデル性能だけに着目するのではなく、複数の要因を考慮する必要があると考えた。</p>
+    <figure class="tr-figure">
+      <p class="tr-hub">成果物の品質に関与すると考えられる要因</p>
+      <ul class="tr-grid tr-grid--3 tr-plain">
+        {factors.map(([name, text]) => <li class="tr-box tr-factor"><strong>{name}</strong><p>{text}</p></li>)}
+      </ul>
+    </figure>
+    <p>AIの自律性を高めることだけが、成果物の品質向上につながるとは限らない。</p>
+    <p>人間が目的を明確にし、AIが処理を行い、生成された成果物を検証する。この一連の工程を設計することが重要であると考える。</p>
+    <p>特に医療・介護・障がい福祉分野では、分析結果が経営判断や業務改善に利用されるため、成果物の検証工程を重視する必要がある。</p>
+
+    <h2>11. 研究の限界（Limitations）</h2>
+    <p>本研究は、特定の統計データを対象とした探索的な比較検証である。</p>
+    <ul class="tr-grid tr-grid--3 tr-plain">
+      {limitations.map(([name, text]) => <li class="tr-box tr-limit"><strong>{name}</strong><p>{text}</p></li>)}
+    </ul>
+    <p>したがって、本研究の結果をすべての生成AIエージェントに一般化することはできない。</p>
+
+    <h2>12. 今後の研究（Future Work）</h2>
+    <p>今後は、5W1Hによる認識共有の有無を比較し、AIを活用した開発工程に与える影響を検証する。</p>
+    <figure class="tr-slide">
+      <figcaption><span>Future Work</span>評価指標と測定内容</figcaption>
+      <div class="tr-slide__scroll">
+        <table>
+          <thead><tr><th scope="col">評価指標</th><th scope="col">測定内容</th></tr></thead>
+          <tbody>{metrics.map(([name, text]) => <tr><th scope="row">{name}</th><td>{text}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </figure>
+    <p>質問を増やすことで要件整理時間が長くなっても、開発工程全体では時間やトークン消費量を削減できるのか。この点を次の研究課題とする。</p>
+
+    <h2>13. 結論（Conclusion）</h2>
+    <p>本研究では、Claude CodeとCodexの分析結果の比較を起点として、Skillの選択方式が成果物に与える影響を検証した。</p>
+    <p>その結果、CodexにおけるSkillの明示指定が、分析品質を向上させるという明確な証拠は得られなかった。</p>
+    <p>一方で、成果物の監査と、人間とAIの認識共有という新たな研究課題が明らかになった。</p>
+    <p>本研究の技術的成果は、モデル間の優劣を決定することではなく、分析監査Skillと5W1Hプロンプト分析という、異なるAIエージェントに適用可能な仕組みの開発につながったことである。</p>
+    <p class="tr-closing">どのAIが優秀なのかという問いから、人間とAIがどのように協働すれば、より信頼できる成果物を生成できるのかという問いへ。</p>
+    <p>これが、本研究を通じて得られた知見である。</p>
+
+    <h2>14. 研究記録・参考資料（References）</h2>
+    <ol class="tr-refs">
+      <li id="ref-1">AUL DoX（2026年10月26日）<br /><a href={note1} target="_blank" rel="noopener noreferrer">Claude Codeの分析は深いのに、なぜCodexは浅いのか？――SkillのA/Bテストで分かったこと</a></li>
+      <li id="ref-2">AUL DoX（2026年11月1日）<br /><a href={note2} target="_blank" rel="noopener noreferrer">Claude CodeとCodexのA/Bテストから、5W1Hプラグインが生まれた――棚からぼた餅のAI開発論</a></li>
+    </ol>
+
+    <h2>Disclaimer（免責・研究方針）</h2>
+    <p>AUL DoX Tec Reportは、AUL DoXが独自に実施した技術研究・実験・検証活動を公開するものであり、査読付き学術論文ではない。</p>
+    <p>実験結果と研究者の見解を区別し、追加検証によって新たな知見が得られた場合は、内容を更新する。</p>
+    <p>本レポートは、技術者としての疑問や関心を出発点とした自主研究の記録である。</p>
+    <p>本レポートは公開済みのnote記事2本をもとに再構成したもので、実行ログや成果物原本の独立した再監査は行っていない。研究課題・仮説は、過去の検証内容から事後的に整理したものである。</p>
+    <p>Copyright © 2026 AUL DoX<br /><a href="https://aul-dox.jp/">https://aul-dox.jp/</a></p>
+    <p class="tr-keywords">#AIエージェント #技術研究 #ABテスト #5W1H #HITL #札幌 #AULDoX #介護福祉FDE</p>
+  </article>
+</WikiLayout>
+
+<style>
+  .tr { --a: #24523a; --a-soft: #e8f0eb; --b: #2f5d8c; --b-soft: #e8eff6; overflow-wrap: anywhere; }
+  .tr h1 { font-size: clamp(1.45rem, 3.6vw, 2.1rem); line-height: 1.5; }
+  .tr h2 { margin-top: 48px; padding-bottom: 6px; border-bottom: 2px solid var(--a); font-size: 1.3rem; line-height: 1.6; }
+  .tr h3 { font-size: 1.08rem; }
+  .tr-number { font-size: .85rem; font-weight: 700; color: #555; margin-bottom: 0; }
+  .tr-keywords { font-size: .9rem; color: #555; }
+  .tr-figure { margin: 24px 0; }
+  .tr-figure figcaption { margin-top: 10px; text-align: center; font-size: .88rem; color: #555; }
+  .tr-grid { display: grid; gap: 12px; margin: 20px 0; padding: 0; list-style: none; }
+  .tr-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tr-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tr-box { background: #fff; border: 1px solid #ddd; border-radius: 12px; padding: 16px; line-height: 1.7; }
+  .tr-box p { margin: 6px 0 0; }
+  .tr-badge { display: inline-block; background: var(--a); color: #fff; border-radius: 999px; padding: 2px 12px; font-size: .82rem; font-weight: 800; }
+  .tr-meta dt { font-size: .78rem; font-weight: 700; color: var(--a); }
+  .tr-meta dd { margin: 4px 0 0; font-weight: 700; font-size: .95rem; }
+
+  .tr-versus { display: grid; gap: 8px; }
+  .tr-versus__head, .tr-versus__row { display: grid; grid-template-columns: 1fr 8.5em 1fr; gap: 8px; align-items: stretch; text-align: center; }
+  .tr-versus__head span:not(:empty) { color: #fff; font-weight: 800; padding: 8px; border-radius: 10px; }
+  .tr-versus__head .tr-a { background: var(--a); }
+  .tr-versus__head .tr-b { background: var(--b); }
+  .tr-versus__row > * { display: flex; align-items: center; justify-content: center; padding: 10px 8px; border-radius: 10px; line-height: 1.6; }
+  .tr-versus__row strong { background: #fff; border: 1px solid #ddd; font-size: .84rem; }
+  .tr-versus__row .tr-a { background: var(--a-soft); }
+  .tr-versus__row .tr-b { background: var(--b-soft); }
+
+  .tr-skill h3 { margin: 0 0 10px; }
+  .tr-skill--a { border-top: 6px solid var(--a); }
+  .tr-skill--b { border-top: 6px solid var(--b); }
+  .tr-skill ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .tr-skill li { display: grid; }
+  .tr-skill code { font-weight: 700; }
+  .tr-skill li span { font-size: .88rem; color: #555; }
+
+  .tr-ab { text-align: center; }
+  .tr-ab__common { display: grid; background: #222; color: #fff; border-radius: 12px; padding: 12px; }
+  .tr-ab__common small { color: #ccc; }
+  .tr-ab__fork { height: 24px; margin: 0 25%; border: solid #555; border-width: 2px 2px 0; }
+  .tr-ab__fork--join { border-width: 0 2px 2px; }
+  .tr-ab .tr-grid { margin: 0; }
+  .tr-ab__arm--a { background: var(--a-soft); }
+  .tr-ab__arm--b { background: var(--b-soft); }
+  .tr-ab__arm--b .tr-badge { background: var(--b); }
+
+  .tr-stat { text-align: center; border-radius: 14px; padding: 20px 12px; color: #fff; }
+  .tr-stat p { margin: 0; font-size: .9rem; }
+  .tr-stat strong { display: block; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.35; font-variant-numeric: tabular-nums; }
+  .tr-stat--a { background: var(--a); }
+  .tr-stat--b { background: var(--b); }
+
+  .tr-slide { margin: 24px 0; background: #fff; border: 1px solid #ccc; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+  .tr-slide figcaption { background: #222; color: #fff; padding: 16px 20px; font-size: 1.15rem; font-weight: 800; }
+  .tr-slide figcaption span { display: block; color: #a9d2bb; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+  .tr-slide__scroll { overflow-x: auto; padding: 8px 16px 16px; }
+  .tr-slide table { width: 100%; border-collapse: collapse; line-height: 1.6; }
+  .tr-slide th, .tr-slide td { padding: 11px 8px; border: 0; border-bottom: 1px solid #e2e2e2; text-align: left; vertical-align: top; }
+  .tr-slide thead th { border-bottom: 3px solid var(--a); font-size: .88rem; }
+  .tr-slide tbody th { font-weight: 800; }
+  .tr-slide tbody tr:nth-child(even) { background: #f6f6f6; }
+  .tr-verdict { text-align: center; background: #fff6dc; border: 2px solid #9a7412; border-radius: 12px; padding: 12px; }
+  .tr-verdict strong { display: block; font-size: 1.25rem; }
+
+  .tr-judge { text-align: center; border-top: 6px solid #777; }
+  .tr-judge strong { display: block; margin-top: 8px; font-size: 1.2rem; }
+  .tr-judge__hypothesis { font-size: .9rem; font-weight: 700; }
+  .tr-judge--no { border-top-color: #a3432f; }
+  .tr-judge--seen { border-top-color: var(--b); }
+
+  .tr-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; text-align: center; }
+  .tr-flow > li { position: relative; background: #fff; border: 1px solid #ccc; border-radius: 12px; padding: 14px; }
+  .tr-flow > li + li::before { content: '▼'; position: absolute; top: -27px; left: 0; right: 0; color: #555; font-size: .8rem; }
+  .tr-flow > li.tr-flow__main { background: var(--a-soft); border: 2px solid var(--a); }
+  .tr-flow strong, .tr-flow small { display: block; }
+  .tr-flow p { margin: 4px 0 0; }
+  .tr-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; margin: 10px 0 0; padding: 0; }
+  .tr-chips li { background: #fff; border: 1px solid var(--a); border-radius: 999px; padding: 2px 12px; font-size: .86rem; }
+
+  .tr-w { text-align: center; }
+  .tr-w strong { display: block; font-size: 1.5rem; color: var(--a); }
+  .tr-w--why { background: var(--a); border-color: var(--a); color: #fff; }
+  .tr-w--why strong { color: #fff; }
+  .tr-vector { display: block; width: 100%; max-width: 520px; margin: 0 auto; background: #fff; border-radius: 12px; border: 1px solid #ddd; }
+
+  .tr-hub { text-align: center; background: #222; color: #fff; border-radius: 999px; padding: 8px; font-weight: 800; }
+  .tr-factor, .tr-limit { text-align: center; }
+  .tr-factor { background: var(--a-soft); }
+  .tr-limit { border-left: 6px solid #9a7412; text-align: left; }
+  .tr-closing { font-size: 1.15rem; font-weight: 800; border-left: 6px solid var(--a); background: #fff; padding: 16px 20px; }
+
+  @media (max-width: 640px) {
+    .tr-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tr-meta, .tr-versus { font-size: .92rem; }
+    .tr-versus__head { grid-template-columns: 1fr 1fr; }
+    .tr-versus__head span:empty { display: none; }
+    .tr-versus__row { grid-template-columns: 1fr 1fr; }
+    .tr-versus__row strong { grid-column: 1 / -1; grid-row: 1; }
+    .tr-ab__arm { padding: 12px 8px; }
+    .tr-stat strong { font-size: 1.7rem; }
+  }
+  @media (max-width: 420px) {
+    .tr-grid--2:not(.tr-ab .tr-grid), .tr-grid--3 { grid-template-columns: 1fr; }
+  }
+</style>

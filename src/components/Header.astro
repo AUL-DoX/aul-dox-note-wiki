@@ -1,7 +1,7 @@
 ---
 const { home = false } = Astro.props;
 const links = [
-  ['ホーム', '/'], ['Reference', '/reference/'], ['Data', '/data/'], ['Suite', '/suite/'],
+  ['ホーム', '/'], ['Reference', '/reference/'], ['Data', '/data/'], ['Suite', '/suite/'], ['AUL DoX Tec Report', '/tec-report/'],
   ['介護・障害福祉Wiki', 'https://wn-wiki.aul-dox.jp/'], ['介護・障がい福祉の「どうすればいいの？」', 'https://sw.aul-dox.jp/'], ['お問い合わせ', '/お問い合わせ/'],
 ];
 ---
@@ -19,11 +19,11 @@ const links = [
   </div>
   {home && <div class="container home-intro"><p>AUL DoXは、医療・介護・障がい福祉を中心に、<br class="desktop-break" />データ分析やAI・業務ツールを設計・開発する<br class="desktop-break" />介護福祉FDE / AIアーキテクトです。</p></div>}
   <nav class="container primary-nav" aria-label="主要ナビゲーション">
-    {links.map(([label, href]) => <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
+    {links.map(([label, href]) => <a href={href} aria-current={Astro.url.pathname === href || (href === '/tec-report/' && Astro.url.pathname.startsWith(href)) ? 'page' : undefined}>{label}</a>)}
   </nav>
   <form class="container site-search" action="/search/" method="get" role="search">
     <label class="visually-hidden" for="site-search-input">サイト内を横断検索</label>
-    <input id="site-search-input" name="q" type="search" placeholder="Reference・Data・Deep Research・Suiteを検索" autocomplete="off" />
+    <input id="site-search-input" name="q" type="search" placeholder="Reference・Data・Deep Research・Suite・Tec Reportを検索" autocomplete="off" />
     <button type="submit">検索</button>
   </form>
 </header>
