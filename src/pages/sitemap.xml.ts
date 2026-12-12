@@ -3,6 +3,7 @@ import { getEntryUpdatedTime, getWikiPath, isPublicEntry } from '../content/wiki
 import { getAnalysisEntries, getAnalysisPath } from '../content/analysis';
 import { getDashboardDate } from '../dashboard-seo';
 import { getAllSiteUpdates } from '../content/siteUpdates';
+import { getTecReportMonths, getTecReportPath, tecReports } from '../tec-reports';
 
 // ダッシュボードは本文末尾の「生成日時」を lastmod に使う（getDashboardDate）。
 const dashboardFiles = import.meta.glob('../dashboards/**/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -63,6 +64,13 @@ export async function GET() {
   addUrl('/suite/202612/ai-acp/', null, '0.6');
   addUrl('/suite/202612/careyomine/', null, '0.6');
   addUrl('/suite/202612/careyomine-pro/', null, '0.6');
+  addUrl('/tec-report/', updatesOf('Tec Report'), '0.7');
+  for (const month of getTecReportMonths()) {
+    addUrl(`/tec-report/${month}/`, latestOf(tecReports.filter((r) => r.month === month).map((r) => r.date)), '0.6');
+  }
+  for (const report of tecReports) {
+    addUrl(getTecReportPath(report), report.date, '0.8');
+  }
   // 以下は内容がほぼ変わらない固定ページ。lastmod は出さない。
   addUrl('/お問い合わせ/', null, '0.7');
   addUrl('/お問い合わせ/general/', null, '0.6');

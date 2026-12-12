@@ -1,0 +1,31 @@
+---
+import { formatTecMonth, getTecReportMonths, getTecReportPath, tecReports } from '../tec-reports';
+
+const { month } = Astro.props;
+const months = getTecReportMonths();
+const reports = tecReports.filter((report) => !month || report.month === month);
+---
+<nav class="tec-months" aria-label="年月で絞り込む">
+  <a href="/tec-report/" aria-current={!month ? 'page' : undefined}>すべて</a>
+  {months.map((item) => <a href={`/tec-report/${item}/`} aria-current={month === item ? 'page' : undefined}>{formatTecMonth(item)}</a>)}
+</nav>
+<ul class="tec-list">
+  {reports.map((report) => (
+    <li>
+      <p class="tec-list__meta">{report.number}｜{report.version}｜<time datetime={report.date}>{report.date.replaceAll('-', '.')}</time></p>
+      <h2><a href={getTecReportPath(report)}>{report.title}</a></h2>
+      <p>{report.description}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tec-months { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .tec-months a { border: 1px solid var(--border); border-radius: 999px; background: var(--card); font-weight: 800; padding: 6px 16px; }
+  .tec-months a[aria-current="page"] { background: #24523a; border-color: #24523a; color: #fff; }
+  .tec-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .tec-list li { background: var(--card); border: 1px solid var(--border); padding: 24px; }
+  .tec-list h2 { margin: 4px 0 8px; font-size: 1.25rem; line-height: 1.6; }
+  .tec-list p { margin: 0; }
+  .tec-list__meta { font-size: 0.82rem; color: #555; font-variant-numeric: tabular-nums; }
+</style>
