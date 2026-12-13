@@ -1,4 +1,6 @@
 ---
+import TecReportProvenance from '../../../components/TecReportProvenance.astro';
+import { Content as ProvenanceRecord } from '../../../tec-report-provenance/tr-2026-001.md';
 import WikiLayout from '../../../layouts/WikiLayout.astro';
 import { articleLd, breadcrumb } from '../../../seo';
 import { formatTecMonth, getTecReportPath, tecReports } from '../../../tec-reports';
@@ -313,6 +315,14 @@ const metrics = [
     <p>実験結果と研究者の見解を区別し、追加検証によって新たな知見が得られた場合は、内容を更新する。</p>
     <p>本レポートは、技術者としての疑問や関心を出発点とした自主研究の記録である。</p>
     <p>本レポートは公開済みのnote記事2本をもとに再構成したもので、実行ログや成果物原本の独立した再監査は行っていない。研究課題・仮説は、過去の検証内容から事後的に整理したものである。</p>
+    <TecReportProvenance
+      signature="未付与"
+      integrity="未実施（対象原版の確定後に実施可能）"
+      signerTrust="未検証（署名未付与）"
+    >
+      <ProvenanceRecord />
+    </TecReportProvenance>
+
     <p>Copyright © 2026 AUL DoX<br /><a href="https://aul-dox.jp/">https://aul-dox.jp/</a></p>
     <p class="tr-keywords">#AIエージェント #技術研究 #ABテスト #5W1H #HITL #札幌 #AULDoX #介護福祉FDE</p>
   </article>

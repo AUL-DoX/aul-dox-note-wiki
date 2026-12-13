@@ -1,0 +1,46 @@
+---
+interface Props {
+  signature: string;
+  integrity: string;
+  signerTrust: string;
+}
+
+const { signature, integrity, signerTrust } = Astro.props;
+---
+
+<section class="tec-provenance" aria-label="Tec Report来歴証明書">
+  <h2>Tec Report来歴証明書</h2>
+  <details>
+    <summary>署名状況と来歴情報</summary>
+    <div class="panel">
+      <h3>署名と検証の状況</h3>
+      <dl>
+        <dt>C2PA署名</dt>
+        <dd>{signature}</dd>
+        <dt>SHA-256による完全性検証</dt>
+        <dd>{integrity}</dd>
+        <dt>署名者の信頼性</dt>
+        <dd>{signerTrust}</dd>
+      </dl>
+      <h3>来歴記録</h3>
+      <slot />
+    </div>
+  </details>
+</section>
+
+<style>
+  .tec-provenance { margin-block: 2rem; }
+  details {
+    border: 1px solid #8bb3a9;
+    border-radius: 0.6rem;
+    background: #eff8f5;
+    color: #124b41;
+  }
+  summary { cursor: pointer; padding: 0.8rem 1rem; font-weight: 700; }
+  summary:focus-visible { outline: 2px solid #124b41; outline-offset: 3px; }
+  .panel { padding: 0 1rem 1rem; overflow-wrap: anywhere; }
+  .panel :global(table) { width: 100%; }
+  dl { margin-block: 0.5rem 1.25rem; }
+  dt { margin-top: 0.5rem; font-weight: 700; }
+  dd { margin-inline-start: 0; }
+</style>
