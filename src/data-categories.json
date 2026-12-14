@@ -46,6 +46,13 @@
       "label": "経営の見える化",
       "groups": [
         {
+          "slug": "keiei-jittai-r8",
+          "label": "令和８年度介護事業経営実態調査結果",
+          "prefixes": [
+            "r8-kaigo-keiei-jittai"
+          ]
+        },
+        {
           "slug": "jigyo-r6-pref",
           "label": "介護保険事業状況報告（令和6年度・都道府県別）",
           "prefixes": [
