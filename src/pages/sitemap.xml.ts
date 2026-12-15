@@ -64,7 +64,9 @@ export async function GET() {
   addUrl('/suite/202612/ai-acp/', null, '0.6');
   addUrl('/suite/202612/careyomine/', null, '0.6');
   addUrl('/suite/202612/careyomine-pro/', null, '0.6');
-  addUrl('/tec-report/', updatesOf('Tec Report'), '0.7');
+  addUrl('/skills/', updatesOf('Tech Report'), '0.7');
+  addUrl('/skills/welfare-fde/', null, '0.7');
+  addUrl('/tec-report/', updatesOf('Tech Report'), '0.7');
   for (const month of getTecReportMonths()) {
     addUrl(`/tec-report/${month}/`, latestOf(tecReports.filter((r) => r.month === month).map((r) => r.date)), '0.6');
   }

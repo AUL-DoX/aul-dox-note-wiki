@@ -5,7 +5,7 @@ import titleOverrides from '../data-titles.json';
 import { suiteTools } from '../suite-tools';
 import { getTecReportPath, tecReports } from '../tec-reports';
 
-export type SearchSection = 'reference' | 'data' | 'deep-research' | 'suite' | 'tec-report';
+export type SearchSection = 'reference' | 'data' | 'deep-research' | 'suite' | 'tec-report' | 'skills';
 
 export interface SearchItem {
   section: SearchSection;
@@ -121,12 +121,31 @@ export async function getSearchIndex(): Promise<SearchItem[]> {
 
   const tecReportItems: SearchItem[] = tecReports.map((report) => ({
     section: 'tec-report',
-    sectionLabel: 'Tec Report',
+    sectionLabel: 'Tech Report',
     title: report.title,
     description: report.description,
     href: getTecReportPath(report),
     searchText: [report.number, report.title, report.description, ...report.keywords].join(' '),
   }));
 
-  return [...referenceItems, ...dataItems, ...researchItems, ...suiteItems, ...tecReportItems];
+  const skillsItems: SearchItem[] = [
+    {
+      section: 'skills',
+      sectionLabel: 'Skills',
+      title: 'AUL DoX Skills',
+      description: 'Tech Reportと介護福祉FDE認定資格',
+      href: '/skills/',
+      searchText: 'AUL DoX Skills スキル Tech Report 介護福祉FDE 認定資格',
+    },
+    {
+      section: 'skills',
+      sectionLabel: 'Skills',
+      title: '介護福祉FDE認定資格｜職務定義・基本原則 v1.0',
+      description: '介護福祉FDE（Welfare FDE）の定義、11の能力領域、職務プロセス、職業倫理、AIガバナンス、認定資格制度の基本方針',
+      href: '/skills/welfare-fde/',
+      searchText: '介護福祉FDE Welfare FDE Forward Deployed Engineer 認定資格 職務定義 基本原則 HITL AIガバナンス 職業倫理 能力領域',
+    },
+  ];
+
+  return [...referenceItems, ...dataItems, ...researchItems, ...suiteItems, ...tecReportItems, ...skillsItems];
 }

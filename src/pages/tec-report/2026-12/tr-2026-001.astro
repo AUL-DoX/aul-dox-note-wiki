@@ -11,7 +11,7 @@ const jsonLd = [
   articleLd({ title: report.title, description: report.description, path, published: report.date, keywords: report.keywords }),
   breadcrumb([
     { name: 'AUL DoX', path: '/' },
-    { name: 'AUL DoX Tec Report', path: '/tec-report/' },
+    { name: 'AUL DoX Tech Report', path: '/tec-report/' },
     { name: formatTecMonth(report.month), path: `/tec-report/${report.month}/` },
     { name: report.number, path },
   ]),
@@ -98,9 +98,9 @@ const metrics = [
   ['監査結果', '成果物の正確性と品質'],
 ];
 ---
-<WikiLayout wide title={`${report.number} ${report.title} | AUL DoX Tec Report`} description={report.description} jsonLd={jsonLd}>
+<WikiLayout wide title={`${report.number} ${report.title} | AUL DoX Tech Report`} description={report.description} jsonLd={jsonLd}>
   <article class="article tr">
-    <p class="eyebrow"><a href="/tec-report/">AUL DoX Tec Report</a> / <a href={`/tec-report/${report.month}/`}>{formatTecMonth(report.month)}</a></p>
+    <p class="eyebrow"><a href="/tec-report/">AUL DoX Tech Report</a> / <a href={`/tec-report/${report.month}/`}>{formatTecMonth(report.month)}</a></p>
     <p class="tr-number">Technical Research Report｜{report.number}｜{report.version}</p>
     <h1>{report.title}</h1>
     <p class="lead">― Claude CodeとCodexの比較検証から5W1Hプロンプト分析の開発へ ―</p>
@@ -311,7 +311,7 @@ const metrics = [
     </ol>
 
     <h2>Disclaimer（免責・研究方針）</h2>
-    <p>AUL DoX Tec Reportは、AUL DoXが独自に実施した技術研究・実験・検証活動を公開するものであり、査読付き学術論文ではない。</p>
+    <p>AUL DoX Tech Reportは、AUL DoXが独自に実施した技術研究・実験・検証活動を公開するものであり、査読付き学術論文ではない。</p>
     <p>実験結果と研究者の見解を区別し、追加検証によって新たな知見が得られた場合は、内容を更新する。</p>
     <p>本レポートは、技術者としての疑問や関心を出発点とした自主研究の記録である。</p>
     <p>本レポートは公開済みのnote記事2本をもとに再構成したもので、実行ログや成果物原本の独立した再監査は行っていない。研究課題・仮説は、過去の検証内容から事後的に整理したものである。</p>

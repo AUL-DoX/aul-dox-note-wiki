@@ -6,11 +6,11 @@ const searchItems = await getSearchIndex();
 const serializedItems = JSON.stringify(searchItems).replace(/</g, '\\u003c');
 ---
 
-<WikiLayout wide title="サイト内検索 | AUL DoX" description="AUL DoXのReference、Data、Deep Research、Suite、Tec Reportを横断して検索できます。">
+<WikiLayout wide title="サイト内検索 | AUL DoX" description="AUL DoXのReference、Data、Deep Research、Suite、Skills（Tech Report・介護福祉FDE認定資格）を横断して検索できます。">
   <section class="page-header search-page-header">
     <p class="eyebrow">Site Search</p>
     <h1>サイト内検索</h1>
-    <p class="lead">Reference、Data、Deep Research、Suite、Tec Reportをまとめて検索できます。</p>
+    <p class="lead">Reference、Data、Deep Research、Suite、Skills（Tech Report・介護福祉FDE認定資格）をまとめて検索できます。</p>
   </section>
 
   <nav class="search-filters" aria-label="検索対象の絞り込み">
@@ -19,7 +19,8 @@ const serializedItems = JSON.stringify(searchItems).replace(/</g, '\\u003c');
     <button class="search-filter" type="button" data-section="data">Data</button>
     <button class="search-filter" type="button" data-section="deep-research">Deep Research</button>
     <button class="search-filter" type="button" data-section="suite">Suite</button>
-    <button class="search-filter" type="button" data-section="tec-report">Tec Report</button>
+    <button class="search-filter" type="button" data-section="tec-report">Tech Report</button>
+    <button class="search-filter" type="button" data-section="skills">介護福祉FDE</button>
   </nav>
 
   <p id="search-summary" class="search-summary" aria-live="polite"></p>

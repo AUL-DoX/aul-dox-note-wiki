@@ -1,14 +1,14 @@
 // トップページ「最近の更新」の元データ。自サイト内（Data・Suite・Referenceなど）の更新だけを載せる。
 // Reference（分析記事）は src/content/analysis/ の記事の date から自動で入るので、ここには書かない。
 // Data・Suiteなど、記事以外の更新は、公開したら配列の先頭に1件足す。トップには新しい順に6件が出る。
-//   type  : 'Data' | 'Suite' | 'Deep Research' | 'Tec Report'（'Reference' は自動）
+//   type  : 'Data' | 'Suite' | 'Deep Research' | 'Tech Report'（'Reference' は自動）
 //   date  : 公開日（YYYY-MM-DD）
 //   href  : サイト内のURL（Dataの分類は /data/<タブ>/?group=<分類> で絞り込んだ状態にできる）
 
 import { getAnalysisEntries, getAnalysisPath } from './analysis';
 
 export interface SiteUpdate {
-  type: 'Data' | 'Suite' | 'Reference' | 'Deep Research' | 'Tec Report';
+  type: 'Data' | 'Suite' | 'Reference' | 'Deep Research' | 'Tech Report';
   date: string;
   title: string;
   description: string;
@@ -31,7 +31,7 @@ export const siteUpdates: SiteUpdate[] = [
     href: '/data/keiei/r8-kaigo-keiei-jittai-dai001/',
   },
   {
-    type: 'Tec Report',
+    type: 'Tech Report',
     date: '2026-12-13',
     title: 'TR-2026-001 生成AIエージェントのSkill選択方式と指示構造',
     description: 'Claude CodeとCodexの比較検証から、分析監査Skillと5W1Hプロンプト分析の開発に至った記録です。',

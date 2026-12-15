@@ -1,4 +1,4 @@
-// AUL DoX Tec Report の一覧。レポートを増やすときは、
+// AUL DoX Tech Report の一覧。レポートを増やすときは、
 // src/pages/tec-report/<YYYY-MM>/<slug>.astro を作り、ここに1件足す。年月の子カテゴリは month から自動で作られる。
 export interface TecReport {
   month: string; // YYYY-MM
