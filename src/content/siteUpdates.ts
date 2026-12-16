@@ -18,6 +18,13 @@ export interface SiteUpdate {
 export const siteUpdates: SiteUpdate[] = [
   {
     type: 'Data',
+    date: '2026-12-17',
+    title: '令和８年度介護事業経営実態調査　第003表_介護医療院',
+    description: '介護医療院の令和4〜7年度決算を比較したダッシュボードです。分析来歴証明書とPDFも確認できます。',
+    href: '/data/keiei/r8-kaigo-keiei-jittai-dai003/',
+  },
+  {
+    type: 'Data',
     date: '2026-12-15',
     title: '令和８年度介護事業経営実態調査　第002表_介護老人保健施設',
     description: '介護老人保健施設の令和4〜7年度決算を比較したダッシュボードです。分析来歴証明書とPDFも確認できます。',
