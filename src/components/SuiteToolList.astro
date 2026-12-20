@@ -1,0 +1,127 @@
+---
+// Suiteの一覧（カテゴリのタブ・タグの絞り込み・ツール一覧）。/suite/ と /suite/category/<slug>/ で共通。
+// 一覧はHTMLに全件出す（JavaScriptが無効でも読める）。絞り込みだけJavaScriptで行う。
+import { suiteCategories, suiteTagGroups, suiteTools } from '../suite-tools';
+
+const { current } = Astro.props;
+const tools = current ? suiteTools.filter((tool) => tool.category === current) : suiteTools;
+const tabs = [
+  { slug: undefined, label: 'すべて', href: '/suite/', count: suiteTools.length },
+  ...suiteCategories
+    .map((c) => ({ slug: c.slug, label: c.label, href: `/suite/category/${c.slug}/`, count: suiteTools.filter((t) => t.category === c.slug).length }))
+    .filter((tab) => tab.count > 0),
+];
+const groups = [
+  ...suiteTagGroups.map((g) => ({ label: g.label, tags: [...new Set(tools.flatMap((t) => t.tags[g.key]))] })),
+  { label: '状態', tags: [...new Set(tools.map((t) => t.status))] },
+].filter((g) => g.tags.length > 0);
+const tagsOf = (tool) => [...suiteTagGroups.flatMap((g) => tool.tags[g.key]), tool.status];
+---
+
+<nav class="suite-tabs" aria-label="カテゴリ">
+  {tabs.map((tab) => (
+    <a href={tab.href} aria-current={tab.slug === current ? 'page' : undefined}>{tab.label} <span>{tab.count}</span></a>
+  ))}
+</nav>
+
+<details class="suite-filter" hidden>
+  <summary>タグで絞り込む</summary>
+  {groups.map((group) => (
+    <div class="suite-filter__group" role="group" aria-label={group.label}>
+      <span class="suite-filter__label">{group.label}</span>
+      {group.tags.map((tag) => <button type="button" data-tag={`${group.label}:${tag}`} aria-pressed="false">{tag}</button>)}
+    </div>
+  ))}
+  <button type="button" class="suite-filter__reset">絞り込みを解除</button>
+</details>
+<p class="suite-count" aria-live="polite">{tools.length}件</p>
+
+<ul class="suite-tool-list">
+  {tools.map((tool) => (
+    <li
+      id={`tool-${tool.slug}`}
+      data-tags={JSON.stringify([...suiteTagGroups.flatMap((g) => tool.tags[g.key].map((t) => `${g.label}:${t}`)), `状態:${tool.status}`])}
+    >
+      <div>
+        <strong>{tool.name}</strong>
+        <span class="suite-status">{tool.status}</span>
+      </div>
+      <div>
+        <p>
+          {tool.summary}
+          {tool.pageUrl && (<> <a href={tool.pageUrl}>紹介ページ</a></>)}
+          {tool.noteUrl && (<> <a href={tool.noteUrl} target="_blank" rel="noopener noreferrer">解説記事（note）</a></>)}
+        </p>
+        <p class="suite-meta">{tagsOf(tool).slice(0, -1).map((tag) => <span>{tag}</span>)}</p>
+        <p class="suite-meta">
+          個人情報の扱い：{tool.personalData ?? '未確認'}
+          {tool.updated && <>　更新日：<time datetime={tool.updated}>{tool.updated}</time></>}
+        </p>
+      </div>
+    </li>
+  ))}
+</ul>
+<p class="suite-empty" hidden>条件に合うツールはありません。</p>
+
+<script is:inline>
+  (() => {
+    const filter = document.querySelector('.suite-filter');
+    const buttons = [...filter.querySelectorAll('button[data-tag]')];
+    const items = [...document.querySelectorAll('.suite-tool-list li')];
+    const count = document.querySelector('.suite-count');
+    const empty = document.querySelector('.suite-empty');
+    // 同じグループ内は「どれか」、グループ間は「すべて満たす」
+    const apply = () => {
+      const groups = new Map();
+      for (const b of buttons) {
+        if (b.getAttribute('aria-pressed') !== 'true') continue;
+        const key = b.dataset.tag.split(':')[0];
+        groups.set(key, [...(groups.get(key) ?? []), b.dataset.tag]);
+      }
+      let visible = 0;
+      for (const item of items) {
+        const tags = JSON.parse(item.dataset.tags);
+        item.hidden = ![...groups.values()].every((list) => list.some((t) => tags.includes(t)));
+        if (!item.hidden) visible += 1;
+      }
+      count.textContent = `${visible}件`;
+      empty.hidden = visible > 0;
+    };
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+        apply();
+      });
+    }
+    filter.querySelector('.suite-filter__reset').addEventListener('click', () => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      apply();
+    });
+    filter.hidden = false;
+  })();
+</script>
+
+<style>
+  .suite-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px; }
+  .suite-tabs a { border: 1px solid var(--border); border-radius: 999px; background: #fff; padding: 6px 14px; font-weight: 800; }
+  .suite-tabs a span { font-weight: 400; }
+  .suite-tabs a[aria-current='page'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .suite-filter summary { cursor: pointer; font-weight: 800; }
+  .suite-filter__group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+  .suite-filter__label { min-width: 4em; font-size: 0.85rem; font-weight: 800; }
+  .suite-filter button { border: 1px solid var(--border); border-radius: 999px; background: #fff; color: inherit; font: inherit; font-size: 0.85rem; padding: 3px 11px; cursor: pointer; }
+  .suite-filter button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .suite-filter .suite-filter__reset { margin-top: 12px; }
+  .suite-count { margin: 12px 0 8px; color: var(--muted); }
+  .suite-tool-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+  .suite-tool-list li { display: grid; grid-template-columns: minmax(180px, 260px) minmax(0, 1fr); gap: 6px 24px; padding: 16px 4px; border-bottom: 1px solid var(--border); }
+  .suite-tool-list li[hidden] { display: none; }
+  .suite-tool-list p { margin: 0; }
+  .suite-tool-list strong { font-weight: 800; margin-right: 8px; }
+  .suite-status { display: inline-block; border: 1px solid var(--border); border-radius: 999px; font-size: 0.72rem; padding: 0 8px; white-space: nowrap; }
+  .suite-tool-list .suite-meta { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; color: var(--muted); font-size: 0.8rem; }
+  .suite-meta span { background: var(--soft); border-radius: 4px; padding: 0 6px; }
+  @media (max-width: 600px) {
+    .suite-tool-list li { grid-template-columns: 1fr; }
+  }
+</style>

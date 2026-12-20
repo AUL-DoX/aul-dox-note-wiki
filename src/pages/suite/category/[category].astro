@@ -1,0 +1,23 @@
+---
+import WikiLayout from '../../../layouts/WikiLayout.astro';
+import SuiteToolList from '../../../components/SuiteToolList.astro';
+import { suiteCategories, suiteTools } from '../../../suite-tools';
+
+export function getStaticPaths() {
+  return suiteCategories
+    .filter((c) => suiteTools.some((t) => t.category === c.slug))
+    .map((c) => ({ params: { category: c.slug }, props: { info: c } }));
+}
+
+const { info } = Astro.props;
+---
+
+<!-- /suite/ と内容が重なる絞り込みページなので noindex（sitemapにも載せない） -->
+<WikiLayout wide noindex title={`${info.label}のツール | AUL DoX Suite`} description={`AUL DoXが開発した${info.label}分野のツール・プロトタイプの一覧です。`}>
+  <section class="page-header">
+    <p class="eyebrow">Suite</p>
+    <h1>{info.label}</h1>
+    <p class="availability-note">公開中のツールの利用方法は、各ツールの解説記事（note）をご覧ください。</p>
+  </section>
+  <SuiteToolList current={info.slug} />
+</WikiLayout>

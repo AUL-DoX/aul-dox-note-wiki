@@ -1,6 +1,6 @@
 ---
 import WikiLayout from '../../layouts/WikiLayout.astro';
-import { suiteTools } from '../../suite-tools';
+import SuiteToolList from '../../components/SuiteToolList.astro';
 ---
 <WikiLayout wide title="Suite | AUL DoXのツール・プロトタイプ" description="AUL DoXがこれまでに開発したツールやプロトタイプの一覧。業務改善ツールと開発記録を掲載しています。公開中のツールの利用方法は、各解説記事（note）に記載しています。">
   <section class="page-header">
@@ -11,18 +11,7 @@ import { suiteTools } from '../../suite-tools';
   </section>
   <section class="section" aria-labelledby="suite-tools">
     <h2 id="suite-tools">これまでに作ったツール</h2>
-    <ul class="suite-tool-list">
-      {suiteTools.map((tool) => (
-        <li id={`tool-${tool.slug}`}>
-          <strong>{tool.name}</strong>
-          <span>
-            {tool.summary}
-            {tool.pageUrl && (<> <a href={tool.pageUrl}>紹介ページ</a></>)}
-            {tool.noteUrl && (<> <a href={tool.noteUrl} target="_blank" rel="noopener noreferrer">解説記事（note）</a></>)}
-          </span>
-        </li>
-      ))}
-    </ul>
+    <SuiteToolList />
   </section>
   <section class="section" aria-labelledby="suite-records">
     <h2 id="suite-records">ツールと開発記録</h2>
@@ -32,30 +21,3 @@ import { suiteTools } from '../../suite-tools';
     </div>
   </section>
 </WikiLayout>
-
-<style>
-  .suite-tool-list {
-    list-style: none;
-    margin: 18px 0 0;
-    padding: 0;
-    border-top: 1px solid var(--border);
-  }
-  .suite-tool-list li {
-    display: grid;
-    grid-template-columns: minmax(180px, 260px) 1fr;
-    gap: 6px 24px;
-    padding: 16px 4px;
-    border-bottom: 1px solid var(--border);
-  }
-  .suite-tool-list strong {
-    font-weight: 800;
-  }
-  .suite-tool-list span {
-    color: #1f1f1f;
-  }
-  @media (max-width: 600px) {
-    .suite-tool-list li {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
