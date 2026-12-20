@@ -130,3 +130,14 @@ Reference（分析記事）は、記事の `date` から自動で載る。
   `src/reports/`・`src/pages/reports/`とは別物なので、`.gitignore`を触るときは先頭の`/`を外さないこと
 - Vercelのビルドには数分かかる。pushしてすぐは反映されていなくても、時間を置いてから
   強制リロード（`Ctrl+Shift+R`）で確認する
+
+## 3. Dataの記事の型（3行まとめと出典）
+
+Data系の記事はnoteに出さず、本サイトで公開する。型は「ダッシュボードHTML（分析来歴証明書を含む）＋3行まとめ」。
+
+1. HTMLを `src/dashboards/` に置く（上の2-A）
+2. `src/data-summaries.json` に、同じスラッグで結論（conclusion）・読み方（reading）・注意点（caution）・出典（source）・作成日（created）・利用条件（license）を書き、`approved: false` のままにする
+3. プレビュー（または `npm run dev`）で「下書き（未確認）」の表示を確認する。本番には出ない
+4. 運営者が出典と照合して確認したら `approved: true` にして公開する
+
+出典で確認できない数字や解釈は書かない。有効回答が少ない区分は、そのことを注意点に書く。

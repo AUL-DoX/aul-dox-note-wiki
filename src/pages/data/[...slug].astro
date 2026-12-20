@@ -4,6 +4,8 @@
 
 import WikiLayout from '../../layouts/WikiLayout.astro';
 import titleOverrides from '../../data-titles.json';
+import DataSummary from '../../components/DataSummary.astro';
+import { datasetLd, getDataSummary } from '../../data-summaries';
 import { getCategoryLabel, getDataIndexUrl, getGroupSlug } from '../../data-categories';
 import { ensureH1, getDashboardDate, getDashboardSeo } from '../../dashboard-seo';
 import { breadcrumb, webPageLd } from '../../seo';
@@ -49,6 +51,7 @@ const backUrl = getDataIndexUrl(category, getGroupSlug(category, rest.join('/'))
 // このデータを解説しているReferenceの分析記事（記事側の dataSlugs から逆引き）。
 const dashboardDate = getDashboardDate(dashboardHtml);
 const pageTitle = `${seo.title} | AUL DoX データ分析`;
+const summary = getDataSummary(slug ?? '');
 const jsonLd = [
   webPageLd({ title: pageTitle, description: seo.description, path: `/data/${slug}/`, modified: dashboardDate }),
   breadcrumb([
@@ -57,12 +60,14 @@ const jsonLd = [
     { name: categoryLabel, path: `/data/${category}/` },
     { name: baseTitle ?? '', path: `/data/${slug}/` },
   ]),
+  ...(summary ? [datasetLd(summary, `/data/${slug}/`)] : []),
 ];
 const analysisEntries = await getAnalysisForData(slug ?? '');
 ---
 
 <WikiLayout wide title={pageTitle} description={seo.description} jsonLd={jsonLd}>
   <nav class="data-back" aria-label="データ分析一覧へ戻る"><a href={backUrl}>← {categoryLabel}の一覧に戻る</a></nav>
+  {summary && <DataSummary summary={summary} />}
   <Fragment set:html={ensureH1(dashboardHtml)} />
   {
     analysisEntries.length > 0 && (
