@@ -40,7 +40,19 @@ const backBar = `<div style="position:sticky;top:0;z-index:999;background:#222;c
   `<a href="${backUrl}" style="color:#fff;">データ分析一覧</a>` +
   `</div>`;
 
-const linkedHtml = rawHtml.replace(/<\/head>/i, '<link rel="icon" type="image/png" href="/favicon.png"><style>a { color: inherit; text-decoration: underline !important; text-decoration-thickness: 1px; text-underline-offset: 0.18em; } a:hover { text-decoration-thickness: 2px; }</style></head>');
+// 検索・SNS向けの説明文、canonical、OGP。元のHTMLにないものだけ、ビルド時に足す。
+const escapeAttr = (text: string) => text.replace(/&(?!(amp|lt|gt|quot|#\d+);)/g, '&amp;').replace(/"/g, '&quot;');
+const title = rawHtml.match(/<title>([\s\S]*?)<\/title>/i)?.[1].trim() ?? 'Deep Research';
+const description = escapeAttr(`AUL DoXのDeep Researchレポート「${title}」です。`);
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://aul-dox.jp').toString();
+const imageUrl = new URL('/og-image.png', Astro.site ?? 'https://aul-dox.jp').toString();
+const headTags = [
+  /<meta[^>]+name=["']description["']/i.test(rawHtml) ? '' : `<meta name="description" content="${description}">`,
+  /rel=["']canonical["']/i.test(rawHtml) ? '' : `<link rel="canonical" href="${pageUrl}">`,
+  /property=["']og:title["']/i.test(rawHtml) ? '' :
+    `<meta property="og:type" content="article"><meta property="og:site_name" content="AUL DoX"><meta property="og:title" content="${escapeAttr(title)}"><meta property="og:description" content="${description}"><meta property="og:url" content="${pageUrl}"><meta property="og:image" content="${imageUrl}"><meta name="twitter:card" content="summary_large_image">`,
+].join('');
+const linkedHtml = rawHtml.replace(/<\/head>/i, headTags + '<link rel="icon" type="image/png" href="/favicon.png"><style>a { color: inherit; text-decoration: underline !important; text-decoration-thickness: 1px; text-underline-offset: 0.18em; } a:hover { text-decoration-thickness: 2px; }</style></head>');
 const html = linkedHtml.replace(/<body([^>]*)>/, (_match: string, attrs: string) => `<body${attrs}>${backBar}`);
 ---
 <Fragment set:html={html} />

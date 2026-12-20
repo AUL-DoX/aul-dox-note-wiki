@@ -62,6 +62,11 @@ export async function GET() {
   addUrl('/blog/', null, '0.5');
   addUrl('/reference/', latestOf(analysisEntries.map((e) => e.data.updated ?? e.data.date)), '0.8');
   addUrl('/data/', latestOf(dashboardDates), '0.8');
+  // Dataのタブページ（中身があるタブだけ）と、AI-Performanceのダッシュボード。
+  for (const tab of ['kaigo', 'shogai', 'keiei', 'deep-research']) {
+    addUrl(`/data/${tab}/`, null, '0.6');
+  }
+  addUrl('/ai-performance/', null, '0.6');
   addUrl('/suite/', updatesOf('Suite'), '0.7');
   addUrl('/suite/202612/ai-acp/', null, '0.6');
   addUrl('/suite/202612/careyomine/', null, '0.6');
