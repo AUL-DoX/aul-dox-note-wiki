@@ -11,7 +11,7 @@ const { categories, categoryCounts, sortedTags, totalItems } = Astro.props;
         <strong>{totalItems}</strong>
       </a>
       {
-        categories.map((category) => (
+        categories.filter((category) => categoryCounts.get(category.slug)).map((category) => (
           <a class="filter-control" href={`/categories/${category.slug}/`}>
             <span>{category.title}</span>
             <strong>{categoryCounts.get(category.slug) ?? 0}</strong>

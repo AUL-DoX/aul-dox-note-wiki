@@ -8,12 +8,13 @@
 - [Reference](/reference/): Dataの分析結果を読み解く解説記事の一覧（各記事から元データへ移動できます）
 - [Data](/data/): データ分析ダッシュボードとレポート
 - [Suite](/suite/): これまでに開発したツールとプロトタイプの一覧（利用方法は各note解説記事を参照）
+- [更新情報](/updates/): Data・Reference・Suiteなどの追加と更新
+- [ブログ](/blog/): noteに書いた最近の記事
 - [最新更新](/latest/): 最近更新されたwikiページ一覧
 
 ## Referenceのカテゴリ
 
 - [介護分野](/categories/kaigo/): 介護分野のデータ分析を読み解く記事
-- [障がい分野](/categories/shogai/): 障がい分野のデータ分析を読み解く記事
 - [経営の見える化](/categories/keiei/): 給付費等実態統計など、経営判断に使うデータ分析を読み解く記事
 
 ## 注意事項

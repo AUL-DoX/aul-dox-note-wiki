@@ -58,6 +58,8 @@ export async function GET() {
 
   addUrl('/', latestOf(siteUpdates.map((u) => u.date)), '1.0');
   addUrl('/latest/', wikiLatest, '0.6');
+  addUrl('/updates/', latestOf(siteUpdates.map((u) => u.date)), '0.6');
+  addUrl('/blog/', null, '0.5');
   addUrl('/reference/', latestOf(analysisEntries.map((e) => e.data.updated ?? e.data.date)), '0.8');
   addUrl('/data/', latestOf(dashboardDates), '0.8');
   addUrl('/suite/', updatesOf('Suite'), '0.7');

@@ -1,0 +1,29 @@
+---
+import WikiLayout from '../../layouts/WikiLayout.astro';
+import { getNotePosts } from '../../content/noteFeed';
+
+const posts = await getNotePosts();
+---
+<WikiLayout wide title="ブログ | AUL DoX" description="AUL DoXがnoteに書いた最近の記事です。題名と公開日を新しい順に並べ、本文はnoteでお読みいただけます。">
+  <section class="page-header">
+    <p class="eyebrow">Blog</p>
+    <h1>ブログ</h1>
+    <p class="lead">noteに書いた最近の記事です。本文はnoteでお読みください。</p>
+  </section>
+  <section class="section" aria-labelledby="note-posts">
+    <h2 id="note-posts">noteの最近の記事</h2>
+    {posts.length > 0 ? (
+      <ul class="row-list">
+        {posts.map((post) => (
+          <li>
+            <time datetime={post.date}>{post.date.replaceAll('-', '.')}</time>
+            <a href={post.href} target="_blank" rel="noopener">{post.title}</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>記事の一覧を読み込めませんでした。noteでご覧ください。</p>
+    )}
+    <p><a href="https://note.com/chic_wren6567" target="_blank" rel="noopener me">noteですべての記事を見る ↗</a></p>
+  </section>
+</WikiLayout>

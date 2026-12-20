@@ -445,8 +445,14 @@ export async function getAllSiteUpdates(): Promise<SiteUpdate[]> {
   return [...siteUpdates, ...articles].sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export async function getLatestSiteUpdates(limit = 6) {
+// トップは1種別あたり最大3件（同じ日に大量に公開した種別だけで埋まらないようにする）。全件は /updates/。
+export async function getLatestSiteUpdates(limit = 6, perType = 3) {
+  const counts = new Map<string, number>();
   return (await getAllSiteUpdates())
+    .filter((item) => {
+      counts.set(item.type, (counts.get(item.type) ?? 0) + 1);
+      return counts.get(item.type)! <= perType;
+    })
     .slice(0, limit)
     .map((item) => ({ ...item, dateLabel: item.date.replaceAll('-', '.') }));
 }

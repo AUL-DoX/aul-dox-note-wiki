@@ -1,0 +1,22 @@
+---
+import WikiLayout from '../../layouts/WikiLayout.astro';
+import { getAllSiteUpdates } from '../../content/siteUpdates';
+
+const items = await getAllSiteUpdates();
+---
+<WikiLayout wide title="更新情報 | AUL DoX" description="AUL DoXのData・Reference・Suite・Tech Reportの追加と更新を、新しい順に一覧で確認できます。">
+  <section class="page-header">
+    <p class="eyebrow">Updates</p>
+    <h1>更新情報</h1>
+    <p class="lead">このサイトで追加・更新した内容を新しい順に並べています。</p>
+  </section>
+  <ul class="row-list">
+    {items.map((item) => (
+      <li>
+        <time datetime={item.date}>{item.date.replaceAll('-', '.')}</time>
+        <span class="row-list__type">{item.type}</span>
+        <a href={item.href}>{item.title}</a>
+      </li>
+    ))}
+  </ul>
+</WikiLayout>
