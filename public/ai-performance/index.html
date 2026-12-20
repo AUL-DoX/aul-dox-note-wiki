@@ -64,7 +64,7 @@ details table{margin-top:8px}
 <div class="topbar"><a href="/reference/">← AUL DoX Reference</a><a href="/categories/ai-performance/">AI-Performance の記事一覧</a></div>
 <div class="viz-root"><div class="wrap">
 <h1>AI-Performance 2026年11月 — 福祉通知ウィキ</h1>
-<div class="monthbar"><label for="ym">対象月</label><select id="ym"></select><a id="art" href="#">この月の分析記事を読む</a></div>
+<div class="monthbar"><label for="ym">対象月</label><select id="ym"></select><label for="site">対象サイト</label><select id="site"></select><a id="art" href="#">この月の分析記事を読む</a></div>
 <p class="sub">AIボットのアクセス(Vercel Drain)とGoogle検索(Search Console)を、福祉通知ウィキ1サイトで突き合わせた試作版です。12月分からサイト別に作る予定です</p>
 
 <div class="card">
@@ -232,6 +232,12 @@ $('t4').appendChild(table(['日付','表示回数','生成AI機能','クリッ�
 
 }
 const sel=$('ym');Object.keys(DATA).sort().reverse().forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=LABEL[k];sel.appendChild(o)});
+// サイト別の表示。データがあるサイトだけ選べる。本体・swは、データを入れるときに SITES の data に月を足し、描画を対応させる。
+const SITES=[['福祉通知ウィキ',DATA],['AUL DoX 本体',{}],['どうすればいいの？（sw）',{}]];
+const siteSel=$('site');
+function fillSites(){siteSel.replaceChildren(...SITES.map(([name,data])=>{const o=document.createElement('option');o.textContent=data[sel.value]?name:name+'（データなし）';o.disabled=!data[sel.value];return o}))}
+fillSites();
+sel.addEventListener('change',fillSites);
 sel.addEventListener('change',()=>{render(sel.value);try{history.replaceState(null,'','#'+sel.value)}catch(e){}});
 const hv=(location.hash||'').slice(1);if(DATA[hv])sel.value=hv;
 render(sel.value);
