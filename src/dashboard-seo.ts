@@ -37,6 +37,12 @@ function keyFigure(text: string) {
   return '';
 }
 
+// 介護保険事業状況報告（年報）：「この表から分かること」の最初の見出しと、その本文を取り出す。無ければ空文字。
+function firstFinding(html: string) {
+  const m = html.match(/この表から分かること<\/h2>\s*<article[^>]*>\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/);
+  return m ? { heading: strip(m[1]), sentence: strip(m[2]) } : null;
+}
+
 export interface DashboardSeo {
   title: string;
   description: string;
@@ -56,11 +62,15 @@ export function getDashboardSeo(html: string, baseTitle: string, categoryLabel: 
   // 主要ポイントの「データ：〜」の最初の1文（全国計の表など、概要が定型文のページ向け）。
   const dataPoint = strip(html.match(/主要ポイント<\/h2>([\s\S]*?)<h2/)?.[1] ?? '').match(/データ\s*[：:]\s*([^。]+。)/)?.[1] ?? '';
 
+  const finding = firstFinding(html);
+
   let title = baseTitle;
   if (headline) {
     title = headline;
   } else if (point && h1s.length >= 2) {
     title = `${(lead ?? h1s[0]).split('｜')[0].replace(/\s+/g, '')}：${point}`;
+  } else if (finding) {
+    title = `${finding.heading}｜${baseTitle}`;
   } else {
     // 3) 給付費等実態統計：要点（数字）を先頭に、表の名前を後ろに置く。
     const figure = keyFigure(text);
@@ -74,6 +84,8 @@ export function getDashboardSeo(html: string, baseTitle: string, categoryLabel: 
     description = clip(`${headline}。${categoryLabel}の統計表をもとに、グラフと表で確認できます。`, 120);
   } else if (point && h1s.length >= 2) {
     description = clip(`${lead ?? h1s[1]}。${point}。`, 120);
+  } else if (finding) {
+    description = clip(`${baseTitle}。${finding.sentence}`, 120);
   } else if (dataPoint) {
     description = clip(`${baseTitle}。${dataPoint}`, 120);
   } else {
