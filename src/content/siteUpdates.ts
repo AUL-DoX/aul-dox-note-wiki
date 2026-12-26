@@ -18,6 +18,13 @@ export interface SiteUpdate {
 export const siteUpdates: SiteUpdate[] = [
   {
     type: 'Data',
+    date: '2026-12-26',
+    title: '社会福祉法人経営動向調査（2026年12月調査まで）',
+    description: '福祉医療機構の調査から、社会福祉法人・特養の景況感（DI）の推移を更新しました。分析来歴証明書付き。',
+    href: '/data/keiei/wam-survey-di-trend/',
+  },
+  {
+    type: 'Data',
     date: '2026-12-23',
     title: '令和８年度介護事業経営実態調査　第101表_開設期間',
     description: '開設期間（参考表）を令和7年度決算のサービス別に読み解いたダッシュボードです。分析来歴証明書とPDFも確認できます。',
